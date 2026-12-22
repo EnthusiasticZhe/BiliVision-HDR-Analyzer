@@ -1,0 +1,25 @@
+# Build outputs
+bin/
+obj/
+dist/
+release/
+build/
+out/
+*.user
+*.suo
+*.pdb
+*.msi
+*.wixobj
+*.wixpdb
+.vs/
+
+# Large third-party binaries (run scripts/fetch-libmpv.ps1 to download)
+third_party/libmpv/*.dll
+third_party/libmpv/*.7z
+
+# User data, credentials, logs, and local HDR reports (NEVER commit!)
+Data/
+*.log
+HDR-*.html
+cookies.json
+settings.json

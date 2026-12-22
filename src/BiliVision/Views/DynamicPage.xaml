@@ -1,0 +1,115 @@
+<Page
+    x:Class="BiliVision.Views.DynamicPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:BiliVision.Models">
+    <Grid Padding="20,12,20,16" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                <TextBlock Text="关注动态" Style="{ThemeResource SubtitleTextBlockStyle}" />
+                <ProgressRing x:Name="LoadingRing" Width="18" Height="18" IsActive="False" Visibility="Collapsed" />
+            </StackPanel>
+            <Button Content="刷新" Click="RefreshBtn_Click" HorizontalAlignment="Right" />
+        </Grid>
+
+        <!-- Followed UP Filter Strip (Bilibili Web Portal style) -->
+        <ListView x:Name="UpFilterStrip"
+                  Grid.Row="1"
+                  Padding="0,2,0,16"
+                  SelectionMode="Single"
+                  SingleSelectionFollowsFocus="False"
+                  IsItemClickEnabled="True"
+                  ItemClick="UpFilterStrip_ItemClick"
+                  SelectionChanged="UpFilterStrip_SelectionChanged"
+                  ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                  ScrollViewer.HorizontalScrollMode="Enabled"
+                  ScrollViewer.VerticalScrollMode="Disabled">
+            <ListView.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="6" />
+                </ItemsPanelTemplate>
+            </ListView.ItemsPanel>
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="Padding" Value="6,6,6,8" />
+                    <Setter Property="MinWidth" Value="0" />
+                    <Setter Property="CornerRadius" Value="10" />
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="models:DynamicUpDisplay">
+                    <StackPanel Width="72" Spacing="4" HorizontalAlignment="Center">
+                        <Grid Width="48" Height="48" HorizontalAlignment="Center">
+                            <Border Width="48" Height="48" CornerRadius="24"
+                                    Background="#2200AEEC"
+                                    Visibility="{x:Bind AllIconVisibility}">
+                                <FontIcon Glyph="&#xE8F2;" FontSize="20" Foreground="#FF00AEEC" />
+                            </Border>
+                            <Border Width="48" Height="48" CornerRadius="24"
+                                    Visibility="{x:Bind AvatarVisibility}"
+                                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                                <Image Source="{x:Bind AvatarImage}" Stretch="UniformToFill" />
+                            </Border>
+                            <Ellipse Width="10" Height="10"
+                                     Fill="#FF00AEEC"
+                                     Stroke="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+                                     StrokeThickness="1.5"
+                                     HorizontalAlignment="Right"
+                                     VerticalAlignment="Bottom"
+                                     Visibility="{x:Bind HasUpdateVisibility}" />
+                        </Grid>
+                        <TextBlock Text="{x:Bind Uname}"
+                                   FontSize="11"
+                                   TextAlignment="Center"
+                                   TextTrimming="CharacterEllipsis"
+                                   MaxLines="1" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <GridView x:Name="VideoGrid"
+                  Margin="0,0,-14,0"
+                  Grid.Row="2"
+                  SelectionMode="None"
+                  IsItemClickEnabled="True"
+                  ItemClick="VideoGrid_ItemClick"
+                  ItemTemplate="{StaticResource VideoCardDataTemplate}">
+            <GridView.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <ItemsWrapGrid Orientation="Horizontal" ItemWidth="320" ItemHeight="296" CacheLength="2.0" />
+                </ItemsPanelTemplate>
+            </GridView.ItemsPanel>
+            <GridView.ItemContainerTransitions>
+                <TransitionCollection />
+            </GridView.ItemContainerTransitions>
+            <GridView.ItemContainerStyle>
+                <Style TargetType="GridViewItem">
+                    <Setter Property="Margin" Value="0,0,14,12" />
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                    <Setter Property="Padding" Value="4" />
+                    <Setter Property="CornerRadius" Value="10" />
+                </Style>
+            </GridView.ItemContainerStyle>
+        </GridView>
+
+        <StackPanel x:Name="LoginPrompt"
+                    Grid.Row="2"
+                    Visibility="Collapsed"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="12">
+            <TextBlock Text="登录后即可查看已关注 UP 主的更新动态" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <Button Content="前往扫码登录" Style="{ThemeResource AccentButtonStyle}" Click="GoLogin_Click" HorizontalAlignment="Center" />
+        </StackPanel>
+
+        <InfoBar x:Name="ErrorBar" Grid.Row="2" Severity="Error" IsOpen="False" VerticalAlignment="Top" Title="加载失败" />
+    </Grid>
+</Page>

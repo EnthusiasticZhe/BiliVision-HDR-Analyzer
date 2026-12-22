@@ -1,0 +1,1239 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="C6917F34-1666-4310-9447-4566787F7C73" Name="BiliVision HDR Analyzer" Language="2052" Codepage="936" Version="1.0.0" Manufacturer="BiliVision" UpgradeCode="6998AD83-07B6-46B2-B500-BCB29FBDA390">
+    <Package InstallerVersion="500" InstallScope="perUser" InstallPrivileges="limited" Compressed="yes" Platform="x64" SummaryCodepage="936" Description="BiliVision HDR Analyzer 1.0.0 x64" />
+    <MajorUpgrade DowngradeErrorMessage="已安装更新版本的 BiliVision HDR Analyzer。" Schedule="afterInstallInitialize" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="mszip" />
+    <Property Id="BVBUILD" Secure="yes">
+      <RegistrySearch Id="ReadWindowsBuild" Root="HKLM" Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion" Name="CurrentBuildNumber" Type="raw" Win64="yes" />
+    </Property>
+    <Condition Message="请在 64 位 Windows 10 2004 或更新系统上安装。">Installed OR (VersionNT64 AND BVBUILD &gt;= "19041")</Condition>
+    <Icon Id="BiliVision.ico" SourceFile="installed\Assets\BiliVision.ico" />
+    <Property Id="ARPPRODUCTICON" Value="BiliVision.ico" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    <UIRef Id="WixUI_InstallDir" />
+    <UI>
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg" Order="5">NOT Installed</Publish>
+      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="5">1</Publish>
+    </UI>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="INSTALLFOLDER" Name="BiliVision HDR Analyzer">
+          <Component Id="Ccdb4ee2aea69cc6a83331bbe" Guid="EB316486-87E0-5368-B3A1-CC6F273FA40A" Win64="yes">
+            <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Ccdb4ee2aea69cc6a83331bbe" Type="integer" Value="1" KeyPath="yes" />
+            <RemoveFolder Id="Rcdb4ee2aea69cc6a83331bbe" On="uninstall" />
+            <File Id="F025d985a3bb3ea5f9262bdd2" Name="App.xbf" Source="installed\App.xbf" KeyPath="no" Checksum="yes" />
+            <File Id="Fc148e11838186e82964912db" Name="BiliVision.Core.dll" Source="installed\BiliVision.Core.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F6761acb50b9fca886f88547f" Name="BiliVision.HDRAnalyzer.deps.json" Source="installed\BiliVision.HDRAnalyzer.deps.json" KeyPath="no" Checksum="yes" />
+            <File Id="F60e289d9ab238f7b67b6542e" Name="BiliVision.HDRAnalyzer.dll" Source="installed\BiliVision.HDRAnalyzer.dll" KeyPath="no" Checksum="yes" />
+            <File Id="MainExe" Name="BiliVision.HDRAnalyzer.exe" Source="installed\BiliVision.HDRAnalyzer.exe" KeyPath="no" Checksum="yes" />
+            <File Id="Fc1b768394ccb8092067efd16" Name="BiliVision.HDRAnalyzer.pri" Source="installed\BiliVision.HDRAnalyzer.pri" KeyPath="no" Checksum="yes" />
+            <File Id="Fc37c136a1218ad2d3122d51d" Name="BiliVision.HDRAnalyzer.runtimeconfig.json" Source="installed\BiliVision.HDRAnalyzer.runtimeconfig.json" KeyPath="no" Checksum="yes" />
+            <File Id="F49e2267f20469c059ff7a493" Name="clretwrc.dll" Source="installed\clretwrc.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fd3ba62f8dea0f642867f67e7" Name="clrgc.dll" Source="installed\clrgc.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F88b26a109926040bbfc10970" Name="clrgcexp.dll" Source="installed\clrgcexp.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F5434fa05cf1bc52ea83e6602" Name="clrjit.dll" Source="installed\clrjit.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F5e18067130957c1c6cc66e6b" Name="CommunityToolkit.Mvvm.dll" Source="installed\CommunityToolkit.Mvvm.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F21167760da04f3b58ab4744b" Name="coreclr.dll" Source="installed\coreclr.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fae6097dc04e90adb74ac13b1" Name="CoreMessagingXP.dll" Source="installed\CoreMessagingXP.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Ffc3d6c9793ee210f2d60dc0d" Name="createdump.exe" Source="installed\createdump.exe" KeyPath="no" Checksum="yes" />
+            <File Id="F365f18d3dfa40af56b5d062b" Name="dcompi.dll" Source="installed\dcompi.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fa7f5ec806e0b43496503d8b5" Name="DirectML.dll" Source="installed\DirectML.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F4e7269adb8c2fa0aec0278c7" Name="dwmcorei.dll" Source="installed\dwmcorei.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fafd3b4bc733f08b5590da844" Name="DwmSceneI.dll" Source="installed\DwmSceneI.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fa7cf65f1d3ca93219aba712d" Name="DWriteCore.dll" Source="installed\DWriteCore.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F3152072e7b6b66df9786fb6e" Name="HdrWindowProbe.exe" Source="installed\HdrWindowProbe.exe" KeyPath="no" Checksum="yes" />
+            <File Id="F09b5cec08546ca163e824ff4" Name="hostfxr.dll" Source="installed\hostfxr.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fa177d83f583a83ac39ba7ab5" Name="hostpolicy.dll" Source="installed\hostpolicy.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F882da373fb728b1cb8679b74" Name="libmpv-2.dll" Source="installed\libmpv-2.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F075f35572fb3ca24914320a5" Name="MainWindow.xbf" Source="installed\MainWindow.xbf" KeyPath="no" Checksum="yes" />
+            <File Id="F3fec57162dfba959c47685e6" Name="marshal.dll" Source="installed\marshal.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F2b386e14c9298860c1480642" Name="MfSignalProbe.exe" Source="installed\MfSignalProbe.exe" KeyPath="no" Checksum="yes" />
+            <File Id="F1568257d0df19b8091a0e3ed" Name="Microsoft.CSharp.dll" Source="installed\Microsoft.CSharp.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F8a554ee68f00fff8b9643492" Name="Microsoft.DiaSymReader.Native.amd64.dll" Source="installed\Microsoft.DiaSymReader.Native.amd64.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F46d368989bcdd8113b92bb3a" Name="Microsoft.DirectManipulation.dll" Source="installed\Microsoft.DirectManipulation.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F697ececb0df1bd6d4e509259" Name="Microsoft.Foundation.winmd" Source="installed\Microsoft.Foundation.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="F594b71687bd8aac4da212b20" Name="Microsoft.Graphics.Display.dll" Source="installed\Microsoft.Graphics.Display.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Ff0584cdf5bb4b99bc089e566" Name="Microsoft.Graphics.Imaging.dll" Source="installed\Microsoft.Graphics.Imaging.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F061712e8f112bf2ab15ea8aa" Name="Microsoft.Graphics.Imaging.Projection.dll" Source="installed\Microsoft.Graphics.Imaging.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fdab120f2979b787bf0b99ac4" Name="Microsoft.Graphics.Imaging.winmd" Source="installed\Microsoft.Graphics.Imaging.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="Fa4ec4f777feb89011212afd0" Name="Microsoft.Graphics.ImagingInternal.ImageObjectRemover.winmd" Source="installed\Microsoft.Graphics.ImagingInternal.ImageObjectRemover.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="F3c2c0968ad8b3cfcbad3cf33" Name="Microsoft.Graphics.ImagingInternal.winmd" Source="installed\Microsoft.Graphics.ImagingInternal.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="Fd2d450eac7311107ba014624" Name="Microsoft.Graphics.Internal.Imaging.winmd" Source="installed\Microsoft.Graphics.Internal.Imaging.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="F02796dc7a8b36f810829a1f7" Name="Microsoft.Graphics.winmd" Source="installed\Microsoft.Graphics.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="Ff88205424630bf7ecbbe1737" Name="Microsoft.InputStateManager.dll" Source="installed\Microsoft.InputStateManager.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F5d490f827243d84452b79ddd" Name="Microsoft.InteractiveExperiences.Projection.dll" Source="installed\Microsoft.InteractiveExperiences.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F7f6a142e1d38b4c3f2ef73ed" Name="Microsoft.Internal.FrameworkUdk.dll" Source="installed\Microsoft.Internal.FrameworkUdk.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F56f2e54b092946164d751722" Name="Microsoft.ML.OnnxRuntime.dll" Source="installed\Microsoft.ML.OnnxRuntime.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F4051a40b6742f2700164453c" Name="Microsoft.Security.Authentication.OAuth.Projection.dll" Source="installed\Microsoft.Security.Authentication.OAuth.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F08aed4e77bbe00eb3fdb8c09" Name="Microsoft.Security.Authentication.OAuth.winmd" Source="installed\Microsoft.Security.Authentication.OAuth.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="F46d947bd62a700bdb9b6a00a" Name="Microsoft.UI.Composition.OSSupport.dll" Source="installed\Microsoft.UI.Composition.OSSupport.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fe434a16614530feaee81ae8e" Name="Microsoft.UI.Designer.dll" Source="installed\Microsoft.UI.Designer.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F6d70bd558fccb950abe97069" Name="Microsoft.UI.dll" Source="installed\Microsoft.UI.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F245ad307ec349b6e7de638d9" Name="Microsoft.UI.Input.dll" Source="installed\Microsoft.UI.Input.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F82f3b5ec29ee716d2b376fc2" Name="Microsoft.UI.pri" Source="installed\Microsoft.UI.pri" KeyPath="no" Checksum="yes" />
+            <File Id="F221d1c881f84e9d02b0e12ac" Name="Microsoft.UI.Text.winmd" Source="installed\Microsoft.UI.Text.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="Fcd33f424343488691e823d27" Name="Microsoft.UI.Windowing.Core.dll" Source="installed\Microsoft.UI.Windowing.Core.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fd34c3dc4d3370a1d908d1508" Name="Microsoft.UI.Windowing.dll" Source="installed\Microsoft.UI.Windowing.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F73b5d83bff8d9371d451ba98" Name="Microsoft.UI.winmd" Source="installed\Microsoft.UI.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="F6861dabc563e3f2616296bfe" Name="Microsoft.UI.Xaml.Controls.dll" Source="installed\Microsoft.UI.Xaml.Controls.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F26078088be8c308634b33997" Name="Microsoft.UI.Xaml.Controls.pri" Source="installed\Microsoft.UI.Xaml.Controls.pri" KeyPath="no" Checksum="yes" />
+            <File Id="Fc60d09577fd5f55e1e55dfb9" Name="Microsoft.ui.xaml.dll" Source="installed\Microsoft.ui.xaml.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F7315c74f1dfef5770c4d4334" Name="Microsoft.UI.Xaml.Internal.dll" Source="installed\Microsoft.UI.Xaml.Internal.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fc104a8cbe0118ed04391d96f" Name="Microsoft.UI.Xaml.Phone.dll" Source="installed\Microsoft.UI.Xaml.Phone.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F68e6314c55c3034bed993f9d" Name="Microsoft.ui.xaml.resources.19h1.dll" Source="installed\Microsoft.ui.xaml.resources.19h1.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F259e713beb4dde9fbc421bb4" Name="Microsoft.ui.xaml.resources.common.dll" Source="installed\Microsoft.ui.xaml.resources.common.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F50607cea210aed65c40777c4" Name="Microsoft.UI.Xaml.winmd" Source="installed\Microsoft.UI.Xaml.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="Fca4ff6bca863d04ee2330e9e" Name="Microsoft.VisualBasic.Core.dll" Source="installed\Microsoft.VisualBasic.Core.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F781e379dcc1021b025adb657" Name="Microsoft.VisualBasic.dll" Source="installed\Microsoft.VisualBasic.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fa75d56e8993de939ddccfc22" Name="Microsoft.Web.WebView2.Core.dll" Source="installed\Microsoft.Web.WebView2.Core.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fc2f1d2287ed0d68cca052bf8" Name="Microsoft.Web.WebView2.Core.Projection.dll" Source="installed\Microsoft.Web.WebView2.Core.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F13768c6de46de5e09a300044" Name="Microsoft.Win32.Primitives.dll" Source="installed\Microsoft.Win32.Primitives.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F8783e2a440c4d650bcf486fd" Name="Microsoft.Win32.Registry.dll" Source="installed\Microsoft.Win32.Registry.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F52ae605d0e6bc2a659a3e4f2" Name="Microsoft.Win32.SystemEvents.dll" Source="installed\Microsoft.Win32.SystemEvents.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F038826a0646ce79230939065" Name="Microsoft.Windows.AI.AICapabilities.dll" Source="installed\Microsoft.Windows.AI.AICapabilities.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fd41946c5b234d1daf4e967ca" Name="Microsoft.Windows.AI.ContentModerationInternal.winmd" Source="installed\Microsoft.Windows.AI.ContentModerationInternal.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="F552c01e1054543e8394ab5f4" Name="Microsoft.Windows.AI.ContentSafety.dll" Source="installed\Microsoft.Windows.AI.ContentSafety.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F250dd71bde03326cdb7732eb" Name="Microsoft.Windows.AI.ContentSafety.Projection.dll" Source="installed\Microsoft.Windows.AI.ContentSafety.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F5df32e4fda5e213e83e77d96" Name="Microsoft.Windows.AI.ContentSafety.winmd" Source="installed\Microsoft.Windows.AI.ContentSafety.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="F4b80036cdb97225a86fe75e5" Name="Microsoft.Windows.AI.Foundation.Projection.dll" Source="installed\Microsoft.Windows.AI.Foundation.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fc0d9beefdb2e7bddfd8a1898" Name="Microsoft.Windows.AI.Foundation.winmd" Source="installed\Microsoft.Windows.AI.Foundation.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="F118c62e9635fbc2643bd4117" Name="Microsoft.Windows.AI.FoundationInternal.winmd" Source="installed\Microsoft.Windows.AI.FoundationInternal.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="Fb97967228953a43fb52a4930" Name="Microsoft.Windows.AI.GenerativeInternal.winmd" Source="installed\Microsoft.Windows.AI.GenerativeInternal.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="F8c28035d17b87b21aaf881ae" Name="Microsoft.Windows.AI.Imaging.dll" Source="installed\Microsoft.Windows.AI.Imaging.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F58f6faaff0a462ff3b012d17" Name="Microsoft.Windows.AI.Imaging.Projection.dll" Source="installed\Microsoft.Windows.AI.Imaging.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F217b595ec7c1917b505f5eaa" Name="Microsoft.Windows.AI.Imaging.winmd" Source="installed\Microsoft.Windows.AI.Imaging.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="Fd64e3c0cfecef199a5dca510" Name="Microsoft.Windows.AI.MachineLearning.dll" Source="installed\Microsoft.Windows.AI.MachineLearning.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F578494e825f9584ec8317211" Name="Microsoft.Windows.AI.MachineLearning.Projection.dll" Source="installed\Microsoft.Windows.AI.MachineLearning.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F01c599f62ebf1d7d5f8d99dd" Name="Microsoft.Windows.AI.MachineLearning.winmd" Source="installed\Microsoft.Windows.AI.MachineLearning.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="F8d2a9ac5241aac6e1c780dcb" Name="Microsoft.Windows.AI.Projection.dll" Source="installed\Microsoft.Windows.AI.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F31c0173806d59c5ce923dbbc" Name="Microsoft.Windows.AI.Text.dll" Source="installed\Microsoft.Windows.AI.Text.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F078546830e660d3dbb1b2260" Name="Microsoft.Windows.AI.Text.Projection.dll" Source="installed\Microsoft.Windows.AI.Text.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F5c1494442444c888c77fbc9a" Name="Microsoft.Windows.AI.Text.winmd" Source="installed\Microsoft.Windows.AI.Text.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="Fa1e9066e913924802e117251" Name="Microsoft.Windows.AI.winmd" Source="installed\Microsoft.Windows.AI.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="Fd72cf1f6387cd305f9b7c6ff" Name="Microsoft.Windows.ApplicationModel.Background.Projection.dll" Source="installed\Microsoft.Windows.ApplicationModel.Background.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F715c726c63631988d829a4b3" Name="Microsoft.Windows.ApplicationModel.Background.UniversalBGTask.dll" Source="installed\Microsoft.Windows.ApplicationModel.Background.UniversalBGTask.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fdeaffbdfc553c5d9e103d6c3" Name="Microsoft.Windows.ApplicationModel.Background.UniversalBGTask.winmd" Source="installed\Microsoft.Windows.ApplicationModel.Background.UniversalBGTask.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="Fd5a75b4c4795ec82ad2205ed" Name="Microsoft.Windows.ApplicationModel.Background.winmd" Source="installed\Microsoft.Windows.ApplicationModel.Background.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="Fd4a9eb7f23ad6674d01279d2" Name="Microsoft.Windows.ApplicationModel.DynamicDependency.Projection.dll" Source="installed\Microsoft.Windows.ApplicationModel.DynamicDependency.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Ff2e881124d3e26aaaaa163c2" Name="Microsoft.Windows.ApplicationModel.DynamicDependency.winmd" Source="installed\Microsoft.Windows.ApplicationModel.DynamicDependency.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="F2e6a95dd93783fd7d33995aa" Name="Microsoft.Windows.ApplicationModel.Resources.dll" Source="installed\Microsoft.Windows.ApplicationModel.Resources.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fafba3d7d56a19727d6cae28f" Name="Microsoft.Windows.ApplicationModel.Resources.Projection.dll" Source="installed\Microsoft.Windows.ApplicationModel.Resources.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F76849d17f8fd7a15206a52aa" Name="Microsoft.Windows.ApplicationModel.Resources.winmd" Source="installed\Microsoft.Windows.ApplicationModel.Resources.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="Fe735e6f70bf929d806bc31a9" Name="Microsoft.Windows.ApplicationModel.WindowsAppRuntime.Projection.dll" Source="installed\Microsoft.Windows.ApplicationModel.WindowsAppRuntime.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F139ce3ad325429785678ac3d" Name="Microsoft.Windows.ApplicationModel.WindowsAppRuntime.winmd" Source="installed\Microsoft.Windows.ApplicationModel.WindowsAppRuntime.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="Fe77bd8b56392b506b8098e32" Name="Microsoft.Windows.AppLifecycle.Projection.dll" Source="installed\Microsoft.Windows.AppLifecycle.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fe37869dcf7bef0e8f53e9fd5" Name="Microsoft.Windows.AppLifecycle.winmd" Source="installed\Microsoft.Windows.AppLifecycle.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="Fece5e58c558fec63ffe0afbd" Name="Microsoft.Windows.AppNotifications.Builder.Projection.dll" Source="installed\Microsoft.Windows.AppNotifications.Builder.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F45527c1ccf589dd5bf5bf500" Name="Microsoft.Windows.AppNotifications.Builder.winmd" Source="installed\Microsoft.Windows.AppNotifications.Builder.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="F8d2436851c0995fe81666a13" Name="Microsoft.Windows.AppNotifications.Projection.dll" Source="installed\Microsoft.Windows.AppNotifications.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F5008389b2bfbbb7add2c617d" Name="Microsoft.Windows.AppNotifications.winmd" Source="installed\Microsoft.Windows.AppNotifications.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="F7e521db4cec88b8080a8bfe3" Name="Microsoft.Windows.BadgeNotifications.Projection.dll" Source="installed\Microsoft.Windows.BadgeNotifications.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fbf066c88b94c57217dcbe2c4" Name="Microsoft.Windows.BadgeNotifications.winmd" Source="installed\Microsoft.Windows.BadgeNotifications.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="F8fe7dfb9d5010a3ad4e6d2ea" Name="Microsoft.Windows.Foundation.Projection.dll" Source="installed\Microsoft.Windows.Foundation.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F0e58e3d20390353e5765a25a" Name="Microsoft.Windows.Foundation.winmd" Source="installed\Microsoft.Windows.Foundation.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="F4327d64cfe05ba7d0b7fb860" Name="Microsoft.Windows.Globalization.winmd" Source="installed\Microsoft.Windows.Globalization.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="F1d7f0222cc43265cba826b74" Name="Microsoft.Windows.Internal.Vision.winmd" Source="installed\Microsoft.Windows.Internal.Vision.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="F9d5762c4e2294482e431b7b3" Name="Microsoft.Windows.Management.Deployment.Projection.dll" Source="installed\Microsoft.Windows.Management.Deployment.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F3dd5f779fd5e479265b4b045" Name="Microsoft.Windows.Management.Deployment.winmd" Source="installed\Microsoft.Windows.Management.Deployment.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="Fdd2cb41fcaa3f28e8edcbb2a" Name="Microsoft.Windows.Media.Capture.Projection.dll" Source="installed\Microsoft.Windows.Media.Capture.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F8eaf77138f11472521e46a27" Name="Microsoft.Windows.Media.Capture.winmd" Source="installed\Microsoft.Windows.Media.Capture.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="F31ba50772284e77efb56998b" Name="Microsoft.Windows.Private.Workloads.SessionManager.winmd" Source="installed\Microsoft.Windows.Private.Workloads.SessionManager.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="Fe1c3b461d0af44d041fe0292" Name="Microsoft.Windows.PrivateCommon.winmd" Source="installed\Microsoft.Windows.PrivateCommon.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="F28b110cd6962d6308a178e75" Name="Microsoft.Windows.PushNotifications.Projection.dll" Source="installed\Microsoft.Windows.PushNotifications.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F7d59ec520c1baccc0d0243ca" Name="Microsoft.Windows.PushNotifications.winmd" Source="installed\Microsoft.Windows.PushNotifications.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="Fba47285bc60a319cfa9b4cea" Name="Microsoft.Windows.SDK.NET.dll" Source="installed\Microsoft.Windows.SDK.NET.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F860773ed774e18f1cf1dc816" Name="Microsoft.Windows.Security.AccessControl.Projection.dll" Source="installed\Microsoft.Windows.Security.AccessControl.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F0ded8ceea548462224f93256" Name="Microsoft.Windows.Security.AccessControl.winmd" Source="installed\Microsoft.Windows.Security.AccessControl.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="Ff274ded1dedfbd9b050e658d" Name="Microsoft.Windows.SemanticSearch.winmd" Source="installed\Microsoft.Windows.SemanticSearch.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="F1bd8fa52c26fc02dd01e2337" Name="Microsoft.Windows.Storage.Pickers.Projection.dll" Source="installed\Microsoft.Windows.Storage.Pickers.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fa57fb4f4ee48cde8801bd72e" Name="Microsoft.Windows.Storage.Pickers.winmd" Source="installed\Microsoft.Windows.Storage.Pickers.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="Fe548c17bf65f9a59e2aa5ed1" Name="Microsoft.Windows.Storage.Projection.dll" Source="installed\Microsoft.Windows.Storage.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F6b784872e682b3a3c9e288fc" Name="Microsoft.Windows.Storage.winmd" Source="installed\Microsoft.Windows.Storage.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="F0603a8a013fed19f90579686" Name="Microsoft.Windows.System.Power.Projection.dll" Source="installed\Microsoft.Windows.System.Power.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fc42a8d874264557653bce54a" Name="Microsoft.Windows.System.Power.winmd" Source="installed\Microsoft.Windows.System.Power.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="F43dc4c4086be81ea2efabf1b" Name="Microsoft.Windows.System.Projection.dll" Source="installed\Microsoft.Windows.System.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F5524500f549786b15c801735" Name="Microsoft.Windows.System.winmd" Source="installed\Microsoft.Windows.System.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="Ff4da6f887a582bca76cdadb3" Name="Microsoft.Windows.Vision.winmd" Source="installed\Microsoft.Windows.Vision.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="Ffc21fff5638fadc3c97dd937" Name="Microsoft.Windows.VisionInternal.winmd" Source="installed\Microsoft.Windows.VisionInternal.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="Ff37ff8834a7ce3ec949fa96a" Name="Microsoft.Windows.Widgets.dll" Source="installed\Microsoft.Windows.Widgets.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F7d726a2b6877ed8e41894565" Name="Microsoft.Windows.Widgets.Projection.dll" Source="installed\Microsoft.Windows.Widgets.Projection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fe43031a229be74af6fc54637" Name="Microsoft.Windows.Widgets.winmd" Source="installed\Microsoft.Windows.Widgets.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="Fdd9ae19d86a54d846355bfa1" Name="Microsoft.Windows.Workloads.dll" Source="installed\Microsoft.Windows.Workloads.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Faac41377b88bebee2173f6c2" Name="Microsoft.Windows.Workloads.Resources.dll" Source="installed\Microsoft.Windows.Workloads.Resources.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F863ada5f415bc1e60783cf19" Name="Microsoft.Windows.Workloads.Resources_ec.dll" Source="installed\Microsoft.Windows.Workloads.Resources_ec.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fd81dd3552713e1eb24d7773d" Name="Microsoft.Windows.Workloads.winmd" Source="installed\Microsoft.Windows.Workloads.winmd" KeyPath="no" Checksum="yes" />
+            <File Id="F1dde4c6ea213b82f50a73946" Name="Microsoft.WindowsAppRuntime.Bootstrap.dll" Source="installed\Microsoft.WindowsAppRuntime.Bootstrap.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Ff6713e54e710ecc6aa766ee1" Name="Microsoft.WindowsAppRuntime.Bootstrap.Net.dll" Source="installed\Microsoft.WindowsAppRuntime.Bootstrap.Net.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fc4e291e2c61a470342632fb2" Name="Microsoft.WindowsAppRuntime.dll" Source="installed\Microsoft.WindowsAppRuntime.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fd7c1f3ca0c4056d0b6056822" Name="Microsoft.WindowsAppRuntime.Insights.Resource.dll" Source="installed\Microsoft.WindowsAppRuntime.Insights.Resource.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F79ce996c093399e36430d335" Name="Microsoft.WindowsAppRuntime.pri" Source="installed\Microsoft.WindowsAppRuntime.pri" KeyPath="no" Checksum="yes" />
+            <File Id="F6ea4c2c5488933328d41f6a0" Name="Microsoft.WinUI.dll" Source="installed\Microsoft.WinUI.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F73de26319a26f06ccbb89536" Name="MRM.dll" Source="installed\MRM.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F8c66df24863bb9736c4250c9" Name="mscordaccore.dll" Source="installed\mscordaccore.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F29f2e3f86fa1ecc4b5172470" Name="mscordaccore_amd64_amd64_9.0.225.6610.dll" Source="installed\mscordaccore_amd64_amd64_9.0.225.6610.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fbc5f2af83838747aa55c1b8e" Name="mscordbi.dll" Source="installed\mscordbi.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F137265d3f5fce293dd2856f8" Name="mscorlib.dll" Source="installed\mscorlib.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F40c15684035b909a22ed6d61" Name="mscorrc.dll" Source="installed\mscorrc.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F0bd7b8e834d81aee2e99d5cc" Name="msquic.dll" Source="installed\msquic.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fa98b9c025b3ea75b6b3e88f9" Name="netstandard.dll" Source="installed\netstandard.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F417438a6d2654b7abf3eee5d" Name="onnxruntime.dll" Source="installed\onnxruntime.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fa34639302a1adce467e37b09" Name="onnxruntime_providers_shared.dll" Source="installed\onnxruntime_providers_shared.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F2830daeb655f21eb54c9a285" Name="PushNotificationsLongRunningTask.ProxyStub.dll" Source="installed\PushNotificationsLongRunningTask.ProxyStub.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fa2782c7c4433c1594b2a160c" Name="QRCoder.dll" Source="installed\QRCoder.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F9e6e4772050998a5c0dc3c61" Name="README.txt" Source="installed\README.txt" KeyPath="no" Checksum="yes" />
+            <File Id="Fac17398dbb911178295af124" Name="RestartAgent.exe" Source="installed\RestartAgent.exe" KeyPath="no" Checksum="yes" />
+            <File Id="Fe9b20f6fa171a1b996ed4d69" Name="SessionHandleIPCProxyStub.dll" Source="installed\SessionHandleIPCProxyStub.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F5c75f878b42e2be09005351a" Name="System.AppContext.dll" Source="installed\System.AppContext.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F683f01fa4f33538ffe5c9da8" Name="System.Buffers.dll" Source="installed\System.Buffers.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F2fc1aadd3874e76134de49b0" Name="System.Collections.Concurrent.dll" Source="installed\System.Collections.Concurrent.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F367b948596cb3e9958424597" Name="System.Collections.dll" Source="installed\System.Collections.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F040af9fcfc89451bcb2a4204" Name="System.Collections.Immutable.dll" Source="installed\System.Collections.Immutable.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fd0d3dac1c6ca18107529f810" Name="System.Collections.NonGeneric.dll" Source="installed\System.Collections.NonGeneric.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F13ac4867849451df67d3c2c6" Name="System.Collections.Specialized.dll" Source="installed\System.Collections.Specialized.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Ff0af4a3e07b61439aa0ee404" Name="System.ComponentModel.Annotations.dll" Source="installed\System.ComponentModel.Annotations.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F17dce8febcfee0e8d385bcae" Name="System.ComponentModel.DataAnnotations.dll" Source="installed\System.ComponentModel.DataAnnotations.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F5da3329aaed6141cb7c4078e" Name="System.ComponentModel.dll" Source="installed\System.ComponentModel.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F81fe94604d14d0f1ee76fb45" Name="System.ComponentModel.EventBasedAsync.dll" Source="installed\System.ComponentModel.EventBasedAsync.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F354f800212a3abd2bc41732d" Name="System.ComponentModel.Primitives.dll" Source="installed\System.ComponentModel.Primitives.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fcd665ca27077ee411d0a9f18" Name="System.ComponentModel.TypeConverter.dll" Source="installed\System.ComponentModel.TypeConverter.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F074d7c58ec44de3950b05860" Name="System.Configuration.dll" Source="installed\System.Configuration.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fb92533a8c611617c66ce9e5e" Name="System.Console.dll" Source="installed\System.Console.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fff1353889125ed0e2bb0b5e9" Name="System.Core.dll" Source="installed\System.Core.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fcbb6e70cf2472c27f29a53ab" Name="System.Data.Common.dll" Source="installed\System.Data.Common.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F68c038c3a95a908e33e220d6" Name="System.Data.DataSetExtensions.dll" Source="installed\System.Data.DataSetExtensions.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F577d732137bc1444f4f3c7f9" Name="System.Data.dll" Source="installed\System.Data.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F97d249c4fdcd7bf1920bba4d" Name="System.Diagnostics.Contracts.dll" Source="installed\System.Diagnostics.Contracts.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fac047d9f024a17af114d6360" Name="System.Diagnostics.Debug.dll" Source="installed\System.Diagnostics.Debug.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fa0ae711a57ee70c08eaa85f4" Name="System.Diagnostics.DiagnosticSource.dll" Source="installed\System.Diagnostics.DiagnosticSource.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F995dd5c98f48bd4cdb304ff7" Name="System.Diagnostics.FileVersionInfo.dll" Source="installed\System.Diagnostics.FileVersionInfo.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F8ad26e8473ef9af266d23e18" Name="System.Diagnostics.Process.dll" Source="installed\System.Diagnostics.Process.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F1ef93362710e8f8923ebc7ff" Name="System.Diagnostics.StackTrace.dll" Source="installed\System.Diagnostics.StackTrace.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F5237513842d0797bac7e64b2" Name="System.Diagnostics.TextWriterTraceListener.dll" Source="installed\System.Diagnostics.TextWriterTraceListener.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F07fecbbeebbab854fd218e83" Name="System.Diagnostics.Tools.dll" Source="installed\System.Diagnostics.Tools.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fcf9b2c7c3195bbde02808aaf" Name="System.Diagnostics.TraceSource.dll" Source="installed\System.Diagnostics.TraceSource.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fb0ae892c0cb5894e117a6e60" Name="System.Diagnostics.Tracing.dll" Source="installed\System.Diagnostics.Tracing.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F3891033abd0b05fd2dcc6d7c" Name="System.dll" Source="installed\System.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F858035f9fb4138ccbdcad237" Name="System.Drawing.Common.dll" Source="installed\System.Drawing.Common.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F6274d1450e31806540e25580" Name="System.Drawing.dll" Source="installed\System.Drawing.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F5072710d4e65e90ae14686ae" Name="System.Drawing.Primitives.dll" Source="installed\System.Drawing.Primitives.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fd75c89c387a9fa64f4b666de" Name="System.Dynamic.Runtime.dll" Source="installed\System.Dynamic.Runtime.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F818e6bf5602ad13c80d35dc6" Name="System.Formats.Asn1.dll" Source="installed\System.Formats.Asn1.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F610920984c0ed0cb5fa76e44" Name="System.Formats.Tar.dll" Source="installed\System.Formats.Tar.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F7c081d32d02c3fe219008822" Name="System.Globalization.Calendars.dll" Source="installed\System.Globalization.Calendars.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F9422940e774b69f69c450f39" Name="System.Globalization.dll" Source="installed\System.Globalization.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fa236f506aad5c82b8ad139f8" Name="System.Globalization.Extensions.dll" Source="installed\System.Globalization.Extensions.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F03ce0a90ed7bb8f1edc3c3e8" Name="System.IO.Compression.Brotli.dll" Source="installed\System.IO.Compression.Brotli.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F663a2827698868c12647d01f" Name="System.IO.Compression.dll" Source="installed\System.IO.Compression.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F320a153266416beb7667d2f5" Name="System.IO.Compression.FileSystem.dll" Source="installed\System.IO.Compression.FileSystem.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F5f66e8900d92cc6cf2ea008e" Name="System.IO.Compression.Native.dll" Source="installed\System.IO.Compression.Native.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fc5f1d8044afdbf06b4daeefd" Name="System.IO.Compression.ZipFile.dll" Source="installed\System.IO.Compression.ZipFile.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fd2a67020395377d16f610ee2" Name="System.IO.dll" Source="installed\System.IO.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F8ead3aa31b67df604b59443e" Name="System.IO.FileSystem.AccessControl.dll" Source="installed\System.IO.FileSystem.AccessControl.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Ff3d24665f6e0502826774474" Name="System.IO.FileSystem.dll" Source="installed\System.IO.FileSystem.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Ff1ca2cbd80d1d3709609820f" Name="System.IO.FileSystem.DriveInfo.dll" Source="installed\System.IO.FileSystem.DriveInfo.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Ff8d062b0f4560226c41d42c9" Name="System.IO.FileSystem.Primitives.dll" Source="installed\System.IO.FileSystem.Primitives.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fa3a6c7a2bfa314af7b723685" Name="System.IO.FileSystem.Watcher.dll" Source="installed\System.IO.FileSystem.Watcher.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F8b821690904bbb56dac55a77" Name="System.IO.IsolatedStorage.dll" Source="installed\System.IO.IsolatedStorage.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F32a876ceea6c49ff5a309239" Name="System.IO.MemoryMappedFiles.dll" Source="installed\System.IO.MemoryMappedFiles.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F0c86e6b34b7126b76b7da040" Name="System.IO.Pipelines.dll" Source="installed\System.IO.Pipelines.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fcb4f132f28a897c8450477fb" Name="System.IO.Pipes.AccessControl.dll" Source="installed\System.IO.Pipes.AccessControl.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F3a4eaa71aa894f8077a29981" Name="System.IO.Pipes.dll" Source="installed\System.IO.Pipes.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F8c0eb175c7c0fffb76dff5da" Name="System.IO.UnmanagedMemoryStream.dll" Source="installed\System.IO.UnmanagedMemoryStream.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fc04ce015d7113dc31053471f" Name="System.Linq.dll" Source="installed\System.Linq.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fb13dee2f00994e264c86fa4b" Name="System.Linq.Expressions.dll" Source="installed\System.Linq.Expressions.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F58a61fd6e476a3fbc5793879" Name="System.Linq.Parallel.dll" Source="installed\System.Linq.Parallel.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fbaba7c58896f269eb590cc05" Name="System.Linq.Queryable.dll" Source="installed\System.Linq.Queryable.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F197607a0ed6500d350a7137f" Name="System.Memory.dll" Source="installed\System.Memory.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fbf9e03b5214710a71563744c" Name="System.Net.dll" Source="installed\System.Net.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F463a2c87bbd3d6ebb6fb9903" Name="System.Net.Http.dll" Source="installed\System.Net.Http.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F2f20918c7d057e059b486681" Name="System.Net.Http.Json.dll" Source="installed\System.Net.Http.Json.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F3e745a725749f1d7ffea3fa1" Name="System.Net.HttpListener.dll" Source="installed\System.Net.HttpListener.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F97390b428ad5581dac0c5a48" Name="System.Net.Mail.dll" Source="installed\System.Net.Mail.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F36ed788021b6041bfd21ca5f" Name="System.Net.NameResolution.dll" Source="installed\System.Net.NameResolution.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F843d0e0713d5d2da72304351" Name="System.Net.NetworkInformation.dll" Source="installed\System.Net.NetworkInformation.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F28a491e9ba056c7875c4e678" Name="System.Net.Ping.dll" Source="installed\System.Net.Ping.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fce3ee0ebeb466999a8edcf30" Name="System.Net.Primitives.dll" Source="installed\System.Net.Primitives.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F62742fd938858b3cc0f88417" Name="System.Net.Quic.dll" Source="installed\System.Net.Quic.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Ff29e110b9672cc337bf6a714" Name="System.Net.Requests.dll" Source="installed\System.Net.Requests.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F20d9e420dd999cda57aba232" Name="System.Net.Security.dll" Source="installed\System.Net.Security.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fc044738e73ba6a86be5cd4a6" Name="System.Net.ServicePoint.dll" Source="installed\System.Net.ServicePoint.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Faeda537429ae73bc12491b06" Name="System.Net.Sockets.dll" Source="installed\System.Net.Sockets.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fe06f0f409dc1e3dfddcf41e1" Name="System.Net.WebClient.dll" Source="installed\System.Net.WebClient.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fabadd76cecdfb30f1f1a2e94" Name="System.Net.WebHeaderCollection.dll" Source="installed\System.Net.WebHeaderCollection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fdc50b4b4f4a537801b7f7f90" Name="System.Net.WebProxy.dll" Source="installed\System.Net.WebProxy.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fc2acec9e5b8c0e9b7a91ca6a" Name="System.Net.WebSockets.Client.dll" Source="installed\System.Net.WebSockets.Client.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fd9a1a0075596b52391fd44c2" Name="System.Net.WebSockets.dll" Source="installed\System.Net.WebSockets.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fa05068e0d1e49b1ab4eccb0b" Name="System.Numerics.dll" Source="installed\System.Numerics.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fd288808f1505d6cc7069fb78" Name="System.Numerics.Tensors.dll" Source="installed\System.Numerics.Tensors.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fe895a438f30243e6994e3013" Name="System.Numerics.Vectors.dll" Source="installed\System.Numerics.Vectors.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fd4a61a337699a7fda8085bba" Name="System.ObjectModel.dll" Source="installed\System.ObjectModel.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F6530e1bdd48394477b7186a3" Name="System.Private.CoreLib.dll" Source="installed\System.Private.CoreLib.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fc238abd70f390a0425771b81" Name="System.Private.DataContractSerialization.dll" Source="installed\System.Private.DataContractSerialization.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F9ad2664df032b203cd36642d" Name="System.Private.Uri.dll" Source="installed\System.Private.Uri.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F99155a92895dba6e9a0fe1a2" Name="System.Private.Xml.dll" Source="installed\System.Private.Xml.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Feaeddc3140676dd7bf933712" Name="System.Private.Xml.Linq.dll" Source="installed\System.Private.Xml.Linq.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fcdc0860a8e5bd6a7374f9eba" Name="System.Reflection.DispatchProxy.dll" Source="installed\System.Reflection.DispatchProxy.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F7f7967a7f2e4a25bb5e56e73" Name="System.Reflection.dll" Source="installed\System.Reflection.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F504ef7e146949b9db057c08a" Name="System.Reflection.Emit.dll" Source="installed\System.Reflection.Emit.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F58311d67171a8750ea82ef03" Name="System.Reflection.Emit.ILGeneration.dll" Source="installed\System.Reflection.Emit.ILGeneration.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F93123b05d4bf3d03e26ae1ca" Name="System.Reflection.Emit.Lightweight.dll" Source="installed\System.Reflection.Emit.Lightweight.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Ff95305b61d33ae676ed85156" Name="System.Reflection.Extensions.dll" Source="installed\System.Reflection.Extensions.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F081aa263a7930c7d1a207bf9" Name="System.Reflection.Metadata.dll" Source="installed\System.Reflection.Metadata.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fb38810fec367a681d11df037" Name="System.Reflection.Primitives.dll" Source="installed\System.Reflection.Primitives.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F074f2f0bf6e3a959808e266a" Name="System.Reflection.TypeExtensions.dll" Source="installed\System.Reflection.TypeExtensions.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F54d91474642bb41e68cb3b6e" Name="System.Resources.Reader.dll" Source="installed\System.Resources.Reader.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fc10c588cfc444c157e89393c" Name="System.Resources.ResourceManager.dll" Source="installed\System.Resources.ResourceManager.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F8ed57707fa8be7839accee06" Name="System.Resources.Writer.dll" Source="installed\System.Resources.Writer.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F2a42ffaa01132e8079885f53" Name="System.Runtime.CompilerServices.Unsafe.dll" Source="installed\System.Runtime.CompilerServices.Unsafe.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F765f15e294b37c597ac92cd7" Name="System.Runtime.CompilerServices.VisualC.dll" Source="installed\System.Runtime.CompilerServices.VisualC.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F7416e1fdacddbfe54757543a" Name="System.Runtime.dll" Source="installed\System.Runtime.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F1058b693b736433c10766290" Name="System.Runtime.Extensions.dll" Source="installed\System.Runtime.Extensions.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Feb5b4e9c60806b9f23eff2b6" Name="System.Runtime.Handles.dll" Source="installed\System.Runtime.Handles.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F885747e4bd9531d42911e8d6" Name="System.Runtime.InteropServices.dll" Source="installed\System.Runtime.InteropServices.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fdfb550039842d81c9714f646" Name="System.Runtime.InteropServices.JavaScript.dll" Source="installed\System.Runtime.InteropServices.JavaScript.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fc25ef1ee09de56a697858221" Name="System.Runtime.InteropServices.RuntimeInformation.dll" Source="installed\System.Runtime.InteropServices.RuntimeInformation.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fb760573a3d84a7518179059f" Name="System.Runtime.Intrinsics.dll" Source="installed\System.Runtime.Intrinsics.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F28e97316d49444d20b1abe0c" Name="System.Runtime.Loader.dll" Source="installed\System.Runtime.Loader.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fdfcdef1cdd7b5f5b9b131ab6" Name="System.Runtime.Numerics.dll" Source="installed\System.Runtime.Numerics.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F62f34d7f00718c94b37b67a4" Name="System.Runtime.Serialization.dll" Source="installed\System.Runtime.Serialization.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F205706de28bfc9cefa87e35c" Name="System.Runtime.Serialization.Formatters.dll" Source="installed\System.Runtime.Serialization.Formatters.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Ff3365a08699c7b5dd90fe75a" Name="System.Runtime.Serialization.Json.dll" Source="installed\System.Runtime.Serialization.Json.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F8b48fd8602c695da2394ed8f" Name="System.Runtime.Serialization.Primitives.dll" Source="installed\System.Runtime.Serialization.Primitives.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fc83f77112f0016361797d967" Name="System.Runtime.Serialization.Xml.dll" Source="installed\System.Runtime.Serialization.Xml.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F63971eb15ac5aa910a162299" Name="System.Security.AccessControl.dll" Source="installed\System.Security.AccessControl.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fcc5351a38be6ad251a2ae0e3" Name="System.Security.Claims.dll" Source="installed\System.Security.Claims.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F82bd678cdaa821ebcf252c34" Name="System.Security.Cryptography.Algorithms.dll" Source="installed\System.Security.Cryptography.Algorithms.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fc4ac4db36afaf834f846e362" Name="System.Security.Cryptography.Cng.dll" Source="installed\System.Security.Cryptography.Cng.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fb8dcd59b50f5eb3bf90af274" Name="System.Security.Cryptography.Csp.dll" Source="installed\System.Security.Cryptography.Csp.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fa9cabe7eb1a5e227e03e5600" Name="System.Security.Cryptography.dll" Source="installed\System.Security.Cryptography.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fd2cd1c66f8d4d10d6eddd7dc" Name="System.Security.Cryptography.Encoding.dll" Source="installed\System.Security.Cryptography.Encoding.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fc306732593d480d535ecaf9a" Name="System.Security.Cryptography.OpenSsl.dll" Source="installed\System.Security.Cryptography.OpenSsl.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fac2e893e6014089442272d83" Name="System.Security.Cryptography.Primitives.dll" Source="installed\System.Security.Cryptography.Primitives.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fa9add510b1b62dc913dd7818" Name="System.Security.Cryptography.X509Certificates.dll" Source="installed\System.Security.Cryptography.X509Certificates.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F53d8450733b1c2ebfc75090b" Name="System.Security.dll" Source="installed\System.Security.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F5ea103b0c4601df6be408edd" Name="System.Security.Principal.dll" Source="installed\System.Security.Principal.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fa7d6d8197f9ee0af58c2ed5e" Name="System.Security.Principal.Windows.dll" Source="installed\System.Security.Principal.Windows.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fa783425089ecb1f6643b27a9" Name="System.Security.SecureString.dll" Source="installed\System.Security.SecureString.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F339d894c29c92aaae7ac0209" Name="System.ServiceModel.Web.dll" Source="installed\System.ServiceModel.Web.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F3792735fd2c42b21888d898f" Name="System.ServiceProcess.dll" Source="installed\System.ServiceProcess.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F073d08790114370878232228" Name="System.Text.Encoding.CodePages.dll" Source="installed\System.Text.Encoding.CodePages.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fcc9e51133e65572366023df8" Name="System.Text.Encoding.dll" Source="installed\System.Text.Encoding.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fc210f3dc21170cee865e0f9a" Name="System.Text.Encoding.Extensions.dll" Source="installed\System.Text.Encoding.Extensions.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F8202fdea1f7d9ee5fe0aee2b" Name="System.Text.Encodings.Web.dll" Source="installed\System.Text.Encodings.Web.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F4767c19a4603b8e16d0b91a9" Name="System.Text.Json.dll" Source="installed\System.Text.Json.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F1715deb8ee7d391db8aacc4d" Name="System.Text.RegularExpressions.dll" Source="installed\System.Text.RegularExpressions.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F95020ae81a8488b736e4710d" Name="System.Threading.Channels.dll" Source="installed\System.Threading.Channels.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fdb0add61fa6217b14114b661" Name="System.Threading.dll" Source="installed\System.Threading.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F4e1f3ee84fecf3be06b92a34" Name="System.Threading.Overlapped.dll" Source="installed\System.Threading.Overlapped.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F32cc0b33a56853f04c6cd50d" Name="System.Threading.Tasks.Dataflow.dll" Source="installed\System.Threading.Tasks.Dataflow.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F1a91b16b760f713a51896d1a" Name="System.Threading.Tasks.dll" Source="installed\System.Threading.Tasks.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fe52e533d5490ec43ee59ca3a" Name="System.Threading.Tasks.Extensions.dll" Source="installed\System.Threading.Tasks.Extensions.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fb4b71976061bbff393628d64" Name="System.Threading.Tasks.Parallel.dll" Source="installed\System.Threading.Tasks.Parallel.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F88729fbb638ef9c8ccdaf940" Name="System.Threading.Thread.dll" Source="installed\System.Threading.Thread.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Ff7369bfc3d2a1b0573b746f7" Name="System.Threading.ThreadPool.dll" Source="installed\System.Threading.ThreadPool.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F916c905c5178290e34bd1209" Name="System.Threading.Timer.dll" Source="installed\System.Threading.Timer.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F3d6c8a6794e074f44df90c66" Name="System.Transactions.dll" Source="installed\System.Transactions.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fa45538e9082cabb1a55a3f5f" Name="System.Transactions.Local.dll" Source="installed\System.Transactions.Local.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F59865fc773cd5423b4f835ec" Name="System.ValueTuple.dll" Source="installed\System.ValueTuple.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F1b1549363aad412a760c1870" Name="System.Web.dll" Source="installed\System.Web.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fc4dc09b572e715264bc46477" Name="System.Web.HttpUtility.dll" Source="installed\System.Web.HttpUtility.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fd128d34dc105c5ac72005f57" Name="System.Windows.dll" Source="installed\System.Windows.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F21a34f1319b5d952985ec10c" Name="System.Xml.dll" Source="installed\System.Xml.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F1b881eaddacedb483299006c" Name="System.Xml.Linq.dll" Source="installed\System.Xml.Linq.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F03f01236bccac19bbea99aa0" Name="System.Xml.ReaderWriter.dll" Source="installed\System.Xml.ReaderWriter.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fec61924f2c6d9f54caa21cf2" Name="System.Xml.Serialization.dll" Source="installed\System.Xml.Serialization.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F062eac4c4b695d468bb1806f" Name="System.Xml.XDocument.dll" Source="installed\System.Xml.XDocument.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F869246ee4f51039228dd6e7f" Name="System.Xml.XmlDocument.dll" Source="installed\System.Xml.XmlDocument.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F370ac52ba9457f1a91a5503a" Name="System.Xml.XmlSerializer.dll" Source="installed\System.Xml.XmlSerializer.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F1bf0489901b0ca192d3d4ec2" Name="System.Xml.XPath.dll" Source="installed\System.Xml.XPath.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fb4384a81c338bd71c5b682a7" Name="System.Xml.XPath.XDocument.dll" Source="installed\System.Xml.XPath.XDocument.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fd1c32a0716c4b8eac5cb99fd" Name="WebView2Loader.dll" Source="installed\WebView2Loader.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F8d0255a3552caf01109c0d3a" Name="WindowsAppRuntime.DeploymentExtensions.OneCore.dll" Source="installed\WindowsAppRuntime.DeploymentExtensions.OneCore.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F3ca221c70693f77d0e56b678" Name="WindowsAppRuntime.png" Source="installed\WindowsAppRuntime.png" KeyPath="no" Checksum="yes" />
+            <File Id="F12a210f2e926e6c24e3c81db" Name="WindowsAppSdk.AppxDeploymentExtensions.Desktop-EventLog-Instrumentation.dll" Source="installed\WindowsAppSdk.AppxDeploymentExtensions.Desktop-EventLog-Instrumentation.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F0d1f78e93daa964a27ced150" Name="WindowsAppSdk.AppxDeploymentExtensions.Desktop.dll" Source="installed\WindowsAppSdk.AppxDeploymentExtensions.Desktop.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Ff850ed95ff8fb8fa9b835449" Name="WindowsBase.dll" Source="installed\WindowsBase.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F4c8a4b1d616ff2370111b93e" Name="WinRT.Runtime.dll" Source="installed\WinRT.Runtime.dll" KeyPath="no" Checksum="yes" />
+            <File Id="F78f34bfe460c68ea73cc87ab" Name="WinUIEdit.dll" Source="installed\WinUIEdit.dll" KeyPath="no" Checksum="yes" />
+            <File Id="Fc1fb4f91946d72a005785486" Name="workloads.365.json" Source="installed\workloads.365.json" KeyPath="no" Checksum="yes" />
+            <File Id="Fbc3a619ad7c06937249a2dfd" Name="workloads.j32.json" Source="installed\workloads.j32.json" KeyPath="no" Checksum="yes" />
+            <File Id="F2150d71fff4b39df452c8c26" Name="workloads.json" Source="installed\workloads.json" KeyPath="no" Checksum="yes" />
+            <File Id="F508cd1f89f68bbd60ff9ea6f" Name="workloads.lnl.json" Source="installed\workloads.lnl.json" KeyPath="no" Checksum="yes" />
+            <File Id="F530eba9b4edd03a72553ee48" Name="workloads.qnn.json" Source="installed\workloads.qnn.json" KeyPath="no" Checksum="yes" />
+            <File Id="F859dc569bb5b102217751460" Name="workloads.stx.json" Source="installed\workloads.stx.json" KeyPath="no" Checksum="yes" />
+            <File Id="Fd2e59b199933b1b3e284a8df" Name="wuceffectsi.dll" Source="installed\wuceffectsi.dll" KeyPath="no" Checksum="yes" />
+          </Component>
+          <Directory Id="Dc643d684981ab27369bd01c0" Name="af-ZA">
+            <Component Id="Cc643d684981ab27369bd01c0" Guid="E28D9E4A-FE20-5A87-8631-4BD581412199" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Cc643d684981ab27369bd01c0" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rc643d684981ab27369bd01c0" On="uninstall" />
+              <File Id="F0e886341baea392ec88efa4c" Name="Microsoft.ui.xaml.dll.mui" Source="installed\af-ZA\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fc4111c81dec7d922c15d3c6c" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\af-ZA\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D2eb709303c92055144d71a8d" Name="am-ET">
+            <Component Id="C2eb709303c92055144d71a8d" Guid="2BC6D1C3-E990-5422-9BAA-32120C9EF2E6" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C2eb709303c92055144d71a8d" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R2eb709303c92055144d71a8d" On="uninstall" />
+              <File Id="F327794ff2eb576889190b607" Name="Microsoft.ui.xaml.dll.mui" Source="installed\am-ET\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F88b2968f40120c16e113c4d1" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\am-ET\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D9cfa4ab5d244e64d40a64623" Name="ar-SA">
+            <Component Id="C9cfa4ab5d244e64d40a64623" Guid="48E85DA4-5FEF-534E-8ACD-9126E62F9B3A" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C9cfa4ab5d244e64d40a64623" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R9cfa4ab5d244e64d40a64623" On="uninstall" />
+              <File Id="F755ddc904ab0f02d1c0bc92e" Name="Microsoft.ui.xaml.dll.mui" Source="installed\ar-SA\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F75b333b7a4086100bfa26bc6" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\ar-SA\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Dc097845a82bb788497ec0915" Name="as-IN">
+            <Component Id="Cc097845a82bb788497ec0915" Guid="8640EB17-5522-5040-9E39-B74D9D56CC20" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Cc097845a82bb788497ec0915" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rc097845a82bb788497ec0915" On="uninstall" />
+              <File Id="Fd55d843ae5c5a0521d00f5b2" Name="Microsoft.ui.xaml.dll.mui" Source="installed\as-IN\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fc1a8912d4e987827935de57d" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\as-IN\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D8bf729ffe074caee622c0292" Name="Assets">
+            <Component Id="C8bf729ffe074caee622c0292" Guid="99E0D27F-B494-5F7D-A8EF-B2877519FAA9" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C8bf729ffe074caee622c0292" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R8bf729ffe074caee622c0292" On="uninstall" />
+              <File Id="F38c5501d158ff1ce8b15fbe7" Name="BiliVision.ico" Source="installed\Assets\BiliVision.ico" KeyPath="no" Checksum="yes" />
+              <File Id="F7bf51616dd90b3098e0d7e88" Name="BiliVision.png" Source="installed\Assets\BiliVision.png" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D60fa8557a7b24068ee496b7f" Name="az-Latn-AZ">
+            <Component Id="C60fa8557a7b24068ee496b7f" Guid="1E2B21CE-5558-59A0-8BB3-3B41B0AC06F3" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C60fa8557a7b24068ee496b7f" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R60fa8557a7b24068ee496b7f" On="uninstall" />
+              <File Id="F08f04af3778d03d8093d4221" Name="Microsoft.ui.xaml.dll.mui" Source="installed\az-Latn-AZ\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fda63d45e9b5af9452c42a5b2" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\az-Latn-AZ\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Dc168784ab1f58ca09b787b96" Name="bg-BG">
+            <Component Id="Cc168784ab1f58ca09b787b96" Guid="1A19DD82-36A7-5242-A076-582C353B3C89" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Cc168784ab1f58ca09b787b96" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rc168784ab1f58ca09b787b96" On="uninstall" />
+              <File Id="F85f4b2a6a504d9f07103d80e" Name="Microsoft.ui.xaml.dll.mui" Source="installed\bg-BG\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F9f663c79c779aa1f71a5fa0a" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\bg-BG\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D3173ef3f7139bbd824196ecc" Name="bn-IN">
+            <Component Id="C3173ef3f7139bbd824196ecc" Guid="8855E29C-55A9-5A81-9A47-7394500FA8B0" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C3173ef3f7139bbd824196ecc" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R3173ef3f7139bbd824196ecc" On="uninstall" />
+              <File Id="F218b32eac81dac1240a7db69" Name="Microsoft.ui.xaml.dll.mui" Source="installed\bn-IN\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fa647b9b9fbd945730bc49c58" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\bn-IN\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Da6d999c00d845c39b3d7cd03" Name="bs-Latn-BA">
+            <Component Id="Ca6d999c00d845c39b3d7cd03" Guid="E04B548C-31EE-591F-A9BC-2B0A9DDF7873" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Ca6d999c00d845c39b3d7cd03" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Ra6d999c00d845c39b3d7cd03" On="uninstall" />
+              <File Id="F8ed93c4fdd3cf8baae6b9961" Name="Microsoft.ui.xaml.dll.mui" Source="installed\bs-Latn-BA\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fa56830cac76e04d4e8baab11" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\bs-Latn-BA\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D59cbcf5e65a2e38402850ce5" Name="ca-ES">
+            <Component Id="C59cbcf5e65a2e38402850ce5" Guid="328E9E45-544B-54EA-BE6F-31FCEB26BA3A" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C59cbcf5e65a2e38402850ce5" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R59cbcf5e65a2e38402850ce5" On="uninstall" />
+              <File Id="Fc9bcae3af7521529a109c132" Name="Microsoft.ui.xaml.dll.mui" Source="installed\ca-ES\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F10ce39308dbf23c487f3e8c9" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\ca-ES\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Df2fdd007200ca46ab5ce731d" Name="ca-Es-VALENCIA">
+            <Component Id="Cf2fdd007200ca46ab5ce731d" Guid="F569FBB7-B3DB-52BF-956C-316A294053E6" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Cf2fdd007200ca46ab5ce731d" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rf2fdd007200ca46ab5ce731d" On="uninstall" />
+              <File Id="F3f92fe32cb244bd4eba0e8d9" Name="Microsoft.ui.xaml.dll.mui" Source="installed\ca-Es-VALENCIA\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fd54d2df4743b2acc56ebdfc4" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\ca-Es-VALENCIA\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D1e2135d1b50f14d3d3d6cbe2" Name="Controls">
+            <Component Id="C1e2135d1b50f14d3d3d6cbe2" Guid="2274DCAA-D4B4-513A-B63F-6E2CAED27BBC" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C1e2135d1b50f14d3d3d6cbe2" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R1e2135d1b50f14d3d3d6cbe2" On="uninstall" />
+              <File Id="Fd17df3b14a51aae33f5fa188" Name="CardTemplates.xbf" Source="installed\Controls\CardTemplates.xbf" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Df4e9c5acef577875e0ae7c36" Name="cs-CZ">
+            <Component Id="Cf4e9c5acef577875e0ae7c36" Guid="F11B0BFF-DD71-53C5-8DEC-88D4DF1CED24" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Cf4e9c5acef577875e0ae7c36" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rf4e9c5acef577875e0ae7c36" On="uninstall" />
+              <File Id="F6d2d5c29ac2fd0fe61eef120" Name="Microsoft.ui.xaml.dll.mui" Source="installed\cs-CZ\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F9a677ef3f292a4e3e42823e2" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\cs-CZ\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D4309c7554c9b0c825d302be8" Name="cy-GB">
+            <Component Id="C4309c7554c9b0c825d302be8" Guid="C45B4A2A-424D-5BCE-90B8-83C62E88964C" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C4309c7554c9b0c825d302be8" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R4309c7554c9b0c825d302be8" On="uninstall" />
+              <File Id="Fe4b422a97412235bb3baf721" Name="Microsoft.ui.xaml.dll.mui" Source="installed\cy-GB\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F84bf1750a8f96c4810698fb0" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\cy-GB\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D3be7c4e7ac1a433b2c332459" Name="da-DK">
+            <Component Id="C3be7c4e7ac1a433b2c332459" Guid="36213B4D-2FD1-5CB6-A38F-8FF48EB70F9D" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C3be7c4e7ac1a433b2c332459" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R3be7c4e7ac1a433b2c332459" On="uninstall" />
+              <File Id="F3de0f7db8fc8ccf1a48fe29f" Name="Microsoft.ui.xaml.dll.mui" Source="installed\da-DK\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F10b5ae31c0f5ef00cd5e05d4" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\da-DK\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D0ae28be0bd0070b888cc86b2" Name="de-DE">
+            <Component Id="C0ae28be0bd0070b888cc86b2" Guid="27043888-A31F-5725-96F7-05A87CCBC870" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C0ae28be0bd0070b888cc86b2" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R0ae28be0bd0070b888cc86b2" On="uninstall" />
+              <File Id="F3039837528c3d2087f6a59b0" Name="Microsoft.ui.xaml.dll.mui" Source="installed\de-DE\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F0745079a06289f5f10d33783" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\de-DE\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D651b0b8f563634ca49987232" Name="el-GR">
+            <Component Id="C651b0b8f563634ca49987232" Guid="D90BE0FD-C52E-5329-9237-AB5CC55202B0" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C651b0b8f563634ca49987232" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R651b0b8f563634ca49987232" On="uninstall" />
+              <File Id="Fc5bc047ee1107e23c883f02b" Name="Microsoft.ui.xaml.dll.mui" Source="installed\el-GR\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F95ed987faa50ca2daf788a2b" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\el-GR\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Dec74ce74aebf1b9bb184efb6" Name="en-GB">
+            <Component Id="Cec74ce74aebf1b9bb184efb6" Guid="0401B040-B3CE-599F-9A2A-3A0A6C03586F" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Cec74ce74aebf1b9bb184efb6" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rec74ce74aebf1b9bb184efb6" On="uninstall" />
+              <File Id="Ffa7736cee55d3c6899bb9acd" Name="Microsoft.ui.xaml.dll.mui" Source="installed\en-GB\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fe0b2c3c7f670082a66f4095c" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\en-GB\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Ddcffad54438c35371beafd78" Name="en-us">
+            <Component Id="Cdcffad54438c35371beafd78" Guid="3921E00E-34B8-5BFF-BE03-1AD063093A20" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Cdcffad54438c35371beafd78" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rdcffad54438c35371beafd78" On="uninstall" />
+              <File Id="F799431a55d95f79b813c8a1b" Name="Microsoft.ui.xaml.dll.mui" Source="installed\en-us\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fbfbaf98af2df6f17eefd8de2" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\en-us\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="De5c531f7ce4f01f51d6924c8" Name="es-ES">
+            <Component Id="Ce5c531f7ce4f01f51d6924c8" Guid="1B8FEA08-4484-55A5-A937-F7544B63BD53" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Ce5c531f7ce4f01f51d6924c8" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Re5c531f7ce4f01f51d6924c8" On="uninstall" />
+              <File Id="Fa65783d504d54faff2d63c46" Name="Microsoft.ui.xaml.dll.mui" Source="installed\es-ES\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Ff9fa36cc144cc6acc6b7430b" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\es-ES\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D1aa85d888525715058048aa0" Name="es-MX">
+            <Component Id="C1aa85d888525715058048aa0" Guid="533A82C3-35AD-5E40-9CA8-07B5BA22428D" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C1aa85d888525715058048aa0" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R1aa85d888525715058048aa0" On="uninstall" />
+              <File Id="F0aa6ae0911fa50d47172b066" Name="Microsoft.ui.xaml.dll.mui" Source="installed\es-MX\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F494268c29a532c25afcdf32d" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\es-MX\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D60c0403d79f7c93e896f3c01" Name="et-EE">
+            <Component Id="C60c0403d79f7c93e896f3c01" Guid="9FA5EC7D-B61C-5E61-8912-3229AEFACB3C" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C60c0403d79f7c93e896f3c01" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R60c0403d79f7c93e896f3c01" On="uninstall" />
+              <File Id="F22df2bbb43a3c0942e694422" Name="Microsoft.ui.xaml.dll.mui" Source="installed\et-EE\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fa6372ccf68fcf195a3292aff" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\et-EE\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="De78dedd65ba239085694e67d" Name="eu-ES">
+            <Component Id="Ce78dedd65ba239085694e67d" Guid="D02B535C-7221-5D8E-A80B-4CDBDF919044" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Ce78dedd65ba239085694e67d" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Re78dedd65ba239085694e67d" On="uninstall" />
+              <File Id="F94b20996c19b64cde3adf77f" Name="Microsoft.ui.xaml.dll.mui" Source="installed\eu-ES\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F72d886dd2c11ea73d7878dc6" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\eu-ES\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D6e82854bd4570f6789803aab" Name="fa-IR">
+            <Component Id="C6e82854bd4570f6789803aab" Guid="A49D15CD-B611-5A7A-8478-5A99067D4A6E" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C6e82854bd4570f6789803aab" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R6e82854bd4570f6789803aab" On="uninstall" />
+              <File Id="Fc9cd72a90f5aadb5f1578a3f" Name="Microsoft.ui.xaml.dll.mui" Source="installed\fa-IR\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fff90f98c908ca9712eee2c3e" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\fa-IR\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D50eec5035ce15b9c95c24d89" Name="fi-FI">
+            <Component Id="C50eec5035ce15b9c95c24d89" Guid="8AACC499-ECAB-5794-9083-9751ADB51242" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C50eec5035ce15b9c95c24d89" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R50eec5035ce15b9c95c24d89" On="uninstall" />
+              <File Id="Fdaa51e91cc1c441f03265304" Name="Microsoft.ui.xaml.dll.mui" Source="installed\fi-FI\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F7c8426e35015b969135245d3" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\fi-FI\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D5538933e247ba1c1505b39cc" Name="fil-PH">
+            <Component Id="C5538933e247ba1c1505b39cc" Guid="F3F9FAE6-0FF7-548F-9B59-73BF498312D6" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C5538933e247ba1c1505b39cc" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R5538933e247ba1c1505b39cc" On="uninstall" />
+              <File Id="F4ee65253b8977818f159b966" Name="Microsoft.ui.xaml.dll.mui" Source="installed\fil-PH\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fe6f7c5c87481512c81a48dd6" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\fil-PH\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D50276d027f3d77c95fcc6918" Name="fr-CA">
+            <Component Id="C50276d027f3d77c95fcc6918" Guid="68EB4CA4-9A2F-5DE5-8281-B2B23CA966E9" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C50276d027f3d77c95fcc6918" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R50276d027f3d77c95fcc6918" On="uninstall" />
+              <File Id="F0aba804eb52ae4a040dbcd49" Name="Microsoft.ui.xaml.dll.mui" Source="installed\fr-CA\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F7f72ce8b3def9fc11513e718" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\fr-CA\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D6c76bcf6cb5ff62a512c59c2" Name="fr-FR">
+            <Component Id="C6c76bcf6cb5ff62a512c59c2" Guid="8E334766-3FFE-57A7-A4B9-EF487213DD3D" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C6c76bcf6cb5ff62a512c59c2" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R6c76bcf6cb5ff62a512c59c2" On="uninstall" />
+              <File Id="Ff5e955abf3ed1b9f77b67ed5" Name="Microsoft.ui.xaml.dll.mui" Source="installed\fr-FR\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fe52d821bb78f292ac207bee3" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\fr-FR\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Dc2884565a07f6e130975159f" Name="ga-IE">
+            <Component Id="Cc2884565a07f6e130975159f" Guid="53424A52-AA7B-5160-B770-F569C407FD30" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Cc2884565a07f6e130975159f" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rc2884565a07f6e130975159f" On="uninstall" />
+              <File Id="F9149edecf1d6b6b2ee9c832e" Name="Microsoft.ui.xaml.dll.mui" Source="installed\ga-IE\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fdae232b7ae4bba6978762bb7" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\ga-IE\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D038b0acc8f98301c1cfd280b" Name="gd-gb">
+            <Component Id="C038b0acc8f98301c1cfd280b" Guid="BC63376E-862F-5D00-ADC8-0BEC5213B643" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C038b0acc8f98301c1cfd280b" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R038b0acc8f98301c1cfd280b" On="uninstall" />
+              <File Id="Ff218415b4fe94603acb3a9d3" Name="Microsoft.ui.xaml.dll.mui" Source="installed\gd-gb\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F93fa4d3918e9894377430e98" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\gd-gb\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D9e4f6d2e6a5a02a04ecb30bb" Name="gl-ES">
+            <Component Id="C9e4f6d2e6a5a02a04ecb30bb" Guid="1084A3D9-9FBE-5230-9893-DA6A3EB68EE0" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C9e4f6d2e6a5a02a04ecb30bb" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R9e4f6d2e6a5a02a04ecb30bb" On="uninstall" />
+              <File Id="F5ef0b8ceaa9a67c58a2c6877" Name="Microsoft.ui.xaml.dll.mui" Source="installed\gl-ES\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Ffa089b3e8d8641f893fccc3f" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\gl-ES\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Daaa4b917a313795563a02a02" Name="gu-IN">
+            <Component Id="Caaa4b917a313795563a02a02" Guid="FDFCA335-8EB4-5E7A-A61E-689A5115C2B0" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Caaa4b917a313795563a02a02" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Raaa4b917a313795563a02a02" On="uninstall" />
+              <File Id="Fa6f0cc88abadc09a6d097858" Name="Microsoft.ui.xaml.dll.mui" Source="installed\gu-IN\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fce17a6ede8f19ee2c093b4d2" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\gu-IN\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D8ee91ecf517fe1640535374e" Name="he-IL">
+            <Component Id="C8ee91ecf517fe1640535374e" Guid="894384B1-607F-5CE9-9C08-51B415680714" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C8ee91ecf517fe1640535374e" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R8ee91ecf517fe1640535374e" On="uninstall" />
+              <File Id="F541a57804290f949c6d6b31d" Name="Microsoft.ui.xaml.dll.mui" Source="installed\he-IL\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fea7f05aa110d4d671953bb44" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\he-IL\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D3b4888e18d4ca76bd0983daa" Name="hi-IN">
+            <Component Id="C3b4888e18d4ca76bd0983daa" Guid="9218B7D2-A5A9-5C2A-9C7A-B7EDCB1B8C11" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C3b4888e18d4ca76bd0983daa" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R3b4888e18d4ca76bd0983daa" On="uninstall" />
+              <File Id="F040635892f9811078aa7899b" Name="Microsoft.ui.xaml.dll.mui" Source="installed\hi-IN\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Ff06556566bd862ef89dddc39" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\hi-IN\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D17132244fff106ead22b1f82" Name="hr-HR">
+            <Component Id="C17132244fff106ead22b1f82" Guid="2C47C511-6170-59CA-BBE9-3B9681BE9608" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C17132244fff106ead22b1f82" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R17132244fff106ead22b1f82" On="uninstall" />
+              <File Id="F505e88a15b8c0fec98ba6599" Name="Microsoft.ui.xaml.dll.mui" Source="installed\hr-HR\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Ff56e7ff67111d0793e5301a7" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\hr-HR\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="De2afa40e8d4764f134afddcd" Name="hu-HU">
+            <Component Id="Ce2afa40e8d4764f134afddcd" Guid="C6EAD031-8EC7-50F1-A51A-EF183308E038" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Ce2afa40e8d4764f134afddcd" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Re2afa40e8d4764f134afddcd" On="uninstall" />
+              <File Id="F0016168b1828b9f866259a93" Name="Microsoft.ui.xaml.dll.mui" Source="installed\hu-HU\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F25cdfb0b0930dc4a2106df3c" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\hu-HU\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="De6ba950f0ea90376afd9b92b" Name="hy-AM">
+            <Component Id="Ce6ba950f0ea90376afd9b92b" Guid="71BA023A-A9AA-5854-A4D4-B805DDA9C0E3" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Ce6ba950f0ea90376afd9b92b" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Re6ba950f0ea90376afd9b92b" On="uninstall" />
+              <File Id="F393d32c3e9cf5738ba9ffb29" Name="Microsoft.ui.xaml.dll.mui" Source="installed\hy-AM\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F3b83e50de93e2b47a3a8556c" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\hy-AM\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Db61a3bd387970c8d81a6820c" Name="id-ID">
+            <Component Id="Cb61a3bd387970c8d81a6820c" Guid="3DCBCCE7-986E-5E48-87DA-DECCEB0E95EE" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Cb61a3bd387970c8d81a6820c" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rb61a3bd387970c8d81a6820c" On="uninstall" />
+              <File Id="F61515783977ed90598ce8dfa" Name="Microsoft.ui.xaml.dll.mui" Source="installed\id-ID\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F156de8b5c14e735ae54ea4a8" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\id-ID\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D59394ee7b822c771b8dcbe3b" Name="is-IS">
+            <Component Id="C59394ee7b822c771b8dcbe3b" Guid="FA64CAAE-F129-5507-81C0-F872E08B9742" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C59394ee7b822c771b8dcbe3b" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R59394ee7b822c771b8dcbe3b" On="uninstall" />
+              <File Id="F16d9de39dc6d281ac20fb4e7" Name="Microsoft.ui.xaml.dll.mui" Source="installed\is-IS\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fc09462589de78f33b5f80edc" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\is-IS\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D88f1b1071f983a139124fdff" Name="it-IT">
+            <Component Id="C88f1b1071f983a139124fdff" Guid="794C8BB8-6A51-5CC2-9FE3-D3A66459F9B3" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C88f1b1071f983a139124fdff" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R88f1b1071f983a139124fdff" On="uninstall" />
+              <File Id="Fe45bf05c6aec34212c47f2e7" Name="Microsoft.ui.xaml.dll.mui" Source="installed\it-IT\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fdaa1d8901e0544f9ea461bee" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\it-IT\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Dec23c29da0193218884c9f3d" Name="ja-JP">
+            <Component Id="Cec23c29da0193218884c9f3d" Guid="A61AFE65-5255-5464-931C-D62AA19AC130" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Cec23c29da0193218884c9f3d" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rec23c29da0193218884c9f3d" On="uninstall" />
+              <File Id="F8f119e64a91a4e3ec4294274" Name="Microsoft.ui.xaml.dll.mui" Source="installed\ja-JP\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F4b54a0c96fa2afff81ae8238" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\ja-JP\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D54ae1d422a18d14897cc3e76" Name="ka-GE">
+            <Component Id="C54ae1d422a18d14897cc3e76" Guid="5A1018AF-064F-5AB3-AF4E-F90CE1A30456" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C54ae1d422a18d14897cc3e76" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R54ae1d422a18d14897cc3e76" On="uninstall" />
+              <File Id="F455cabf0e5f2da492b0665ec" Name="Microsoft.ui.xaml.dll.mui" Source="installed\ka-GE\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F0d011fb87cc4094d4577d938" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\ka-GE\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D6832b6aeb74a43ee6f20161b" Name="kk-KZ">
+            <Component Id="C6832b6aeb74a43ee6f20161b" Guid="EFD8732D-7BF3-58B0-A5C0-BDB87E88753E" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C6832b6aeb74a43ee6f20161b" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R6832b6aeb74a43ee6f20161b" On="uninstall" />
+              <File Id="F1d5cfa75c9be49879cc4e8b7" Name="Microsoft.ui.xaml.dll.mui" Source="installed\kk-KZ\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fa6dd2d2cdd70218406551a54" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\kk-KZ\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Dd3a6ddb07bffb39d230f21c7" Name="km-KH">
+            <Component Id="Cd3a6ddb07bffb39d230f21c7" Guid="EC0086C8-0EB9-5A28-9A72-9923DD05F5B5" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Cd3a6ddb07bffb39d230f21c7" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rd3a6ddb07bffb39d230f21c7" On="uninstall" />
+              <File Id="Fb71be6115f2cb0d191be29cb" Name="Microsoft.ui.xaml.dll.mui" Source="installed\km-KH\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fb398e1fa7d268cde9801151b" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\km-KH\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Da1a17bdc29c066d65f395f89" Name="kn-IN">
+            <Component Id="Ca1a17bdc29c066d65f395f89" Guid="5844078F-0B10-5740-A2C6-4115E9310753" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Ca1a17bdc29c066d65f395f89" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Ra1a17bdc29c066d65f395f89" On="uninstall" />
+              <File Id="F41dc6ce8e72c622817290668" Name="Microsoft.ui.xaml.dll.mui" Source="installed\kn-IN\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F870057e467acafc3775a93dc" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\kn-IN\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D5fe7355be52ac722e06ad749" Name="ko-KR">
+            <Component Id="C5fe7355be52ac722e06ad749" Guid="FCB33165-AC2E-5FE3-801A-CBDB28CC2BFF" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C5fe7355be52ac722e06ad749" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R5fe7355be52ac722e06ad749" On="uninstall" />
+              <File Id="F130672f49a9816a6ea6bfe4a" Name="Microsoft.ui.xaml.dll.mui" Source="installed\ko-KR\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F5169c1a00e7a3cf1abfef800" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\ko-KR\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Dd10dd5d22e0708c6f2faaefa" Name="kok-IN">
+            <Component Id="Cd10dd5d22e0708c6f2faaefa" Guid="9F057EC4-4D32-5D16-9033-D8A7C2AC4EC0" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Cd10dd5d22e0708c6f2faaefa" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rd10dd5d22e0708c6f2faaefa" On="uninstall" />
+              <File Id="F617e8038d19d15b678f964ea" Name="Microsoft.ui.xaml.dll.mui" Source="installed\kok-IN\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F6fe80fe278ec2a215cb3dc56" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\kok-IN\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Df5e93f7c5030ea1316df20ef" Name="lb-LU">
+            <Component Id="Cf5e93f7c5030ea1316df20ef" Guid="2999F78C-040A-509E-BC41-55FF5B644FE7" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Cf5e93f7c5030ea1316df20ef" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rf5e93f7c5030ea1316df20ef" On="uninstall" />
+              <File Id="Ff16b10079470b7af54f950f9" Name="Microsoft.ui.xaml.dll.mui" Source="installed\lb-LU\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F461e2107120b1025e30ee19d" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\lb-LU\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D46610887a7913b54a6b70e7d" Name="Licenses">
+            <Component Id="C46610887a7913b54a6b70e7d" Guid="4C7941AF-6392-5D7C-A814-ECD156AF36D7" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C46610887a7913b54a6b70e7d" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R46610887a7913b54a6b70e7d" On="uninstall" />
+              <File Id="Fe11ba4f87547f4a2ea228da6" Name="communitytoolkit.mvvm-License.md" Source="installed\Licenses\communitytoolkit.mvvm-License.md" KeyPath="no" Checksum="yes" />
+              <File Id="F2dec7c1fce11e1e61e200c32" Name="communitytoolkit.mvvm-ThirdPartyNotices.txt" Source="installed\Licenses\communitytoolkit.mvvm-ThirdPartyNotices.txt" KeyPath="no" Checksum="yes" />
+              <File Id="Fd56857dc0e36a3672bf5363a" Name="dependencies.txt" Source="installed\Licenses\dependencies.txt" KeyPath="no" Checksum="yes" />
+              <File Id="Ffbf44c341019fdb9c10c1f8a" Name="GPL-2.0.txt" Source="installed\Licenses\GPL-2.0.txt" KeyPath="no" Checksum="yes" />
+              <File Id="F91ac2aca35ce61ec09d98104" Name="LGPL-2.1.txt" Source="installed\Licenses\LGPL-2.1.txt" KeyPath="no" Checksum="yes" />
+              <File Id="F4d1ce073ec6a7c3ad0436273" Name="libmpv-version.txt" Source="installed\Licenses\libmpv-version.txt" KeyPath="no" Checksum="yes" />
+              <File Id="Fa8ab23a0fabf8b72f0774f7f" Name="microsoft.netcore.app.runtime.win-x64-LICENSE.TXT" Source="installed\Licenses\microsoft.netcore.app.runtime.win-x64-LICENSE.TXT" KeyPath="no" Checksum="yes" />
+              <File Id="Fa962c8991dcce33bc3cd7cd4" Name="microsoft.netcore.app.runtime.win-x64-THIRD-PARTY-NOTICES.TXT" Source="installed\Licenses\microsoft.netcore.app.runtime.win-x64-THIRD-PARTY-NOTICES.TXT" KeyPath="no" Checksum="yes" />
+              <File Id="Fa49713d74f58b03ac12a4ea1" Name="microsoft.web.webview2-LICENSE.txt" Source="installed\Licenses\microsoft.web.webview2-LICENSE.txt" KeyPath="no" Checksum="yes" />
+              <File Id="F3f990a5f6c991e4a8ef835de" Name="microsoft.web.webview2-NOTICE.txt" Source="installed\Licenses\microsoft.web.webview2-NOTICE.txt" KeyPath="no" Checksum="yes" />
+              <File Id="F92fad5b5e5b4dc3089aade45" Name="microsoft.win32.systemevents-THIRD-PARTY-NOTICES.TXT" Source="installed\Licenses\microsoft.win32.systemevents-THIRD-PARTY-NOTICES.TXT" KeyPath="no" Checksum="yes" />
+              <File Id="F66cc53186e9dd76358ae3335" Name="microsoft.windows.cswin32-NOTICE.txt" Source="installed\Licenses\microsoft.windows.cswin32-NOTICE.txt" KeyPath="no" Checksum="yes" />
+              <File Id="F28a1776a086b96bf9a96d385" Name="microsoft.windows.sdk.buildtools.msix-NOTICE.txt" Source="installed\Licenses\microsoft.windows.sdk.buildtools.msix-NOTICE.txt" KeyPath="no" Checksum="yes" />
+              <File Id="F9d36b2aa9a3118d59089710b" Name="microsoft.windowsappsdk-license.txt" Source="installed\Licenses\microsoft.windowsappsdk-license.txt" KeyPath="no" Checksum="yes" />
+              <File Id="F03a5481729b07cc97193c47d" Name="microsoft.windowsappsdk-NOTICE.txt" Source="installed\Licenses\microsoft.windowsappsdk-NOTICE.txt" KeyPath="no" Checksum="yes" />
+              <File Id="F730a1815df385a4b07c2cabb" Name="microsoft.windowsappsdk.dwrite-license.txt" Source="installed\Licenses\microsoft.windowsappsdk.dwrite-license.txt" KeyPath="no" Checksum="yes" />
+              <File Id="F2ee9119fdd2ac8bdcc0bad3c" Name="microsoft.windowsappsdk.ml-license.txt" Source="installed\Licenses\microsoft.windowsappsdk.ml-license.txt" KeyPath="no" Checksum="yes" />
+              <File Id="F06bf96138eac6159143aa0d4" Name="microsoft.windowsappsdk.ml-ThirdPartyNotices.txt" Source="installed\Licenses\microsoft.windowsappsdk.ml-ThirdPartyNotices.txt" KeyPath="no" Checksum="yes" />
+              <File Id="Fc8f7686099890a1202778e52" Name="mpv-Copyright.txt" Source="installed\Licenses\mpv-Copyright.txt" KeyPath="no" Checksum="yes" />
+              <File Id="Fd7f4bbe65a07270d0e76b9b5" Name="QRCoder-LICENSE.txt" Source="installed\Licenses\QRCoder-LICENSE.txt" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Dd3c4dc4443eef16d6f43b7b4" Name="lo-LA">
+            <Component Id="Cd3c4dc4443eef16d6f43b7b4" Guid="3FEDF515-E41B-53D3-BD02-21A9C6CCDD6F" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Cd3c4dc4443eef16d6f43b7b4" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rd3c4dc4443eef16d6f43b7b4" On="uninstall" />
+              <File Id="Fd4c73884de05ca7aa0577d4e" Name="Microsoft.ui.xaml.dll.mui" Source="installed\lo-LA\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F8b8e94685f859c763f2227f5" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\lo-LA\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D2bd934a770b6d1eca150beaf" Name="lt-LT">
+            <Component Id="C2bd934a770b6d1eca150beaf" Guid="58868D2C-88A0-5CA5-9AE9-44FEEEC03D3C" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C2bd934a770b6d1eca150beaf" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R2bd934a770b6d1eca150beaf" On="uninstall" />
+              <File Id="Fe6dcfc58a5e1e14f1c3375a0" Name="Microsoft.ui.xaml.dll.mui" Source="installed\lt-LT\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F7cd89cfc4859d54b6f6fc0ab" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\lt-LT\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D5faa65dab6ac2addd6f679b8" Name="lv-LV">
+            <Component Id="C5faa65dab6ac2addd6f679b8" Guid="1C0ABE0A-556F-5489-AF6A-9656B3DE3243" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C5faa65dab6ac2addd6f679b8" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R5faa65dab6ac2addd6f679b8" On="uninstall" />
+              <File Id="F00d09f2b5ef369a9a0be809e" Name="Microsoft.ui.xaml.dll.mui" Source="installed\lv-LV\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F9970911c4d043152ba9f4f83" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\lv-LV\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D7148cbebf6c46dab1f8ea112" Name="mi-NZ">
+            <Component Id="C7148cbebf6c46dab1f8ea112" Guid="DAA37021-43FE-51B7-AD81-0B6F074B80D3" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C7148cbebf6c46dab1f8ea112" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R7148cbebf6c46dab1f8ea112" On="uninstall" />
+              <File Id="F88eee8f28ea7ac266255111e" Name="Microsoft.ui.xaml.dll.mui" Source="installed\mi-NZ\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F1dc483124c37819a8537a0d5" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\mi-NZ\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Da3ddef04860cd37f51897d44" Name="Microsoft.UI.Xaml">
+            <Component Id="Ca3ddef04860cd37f51897d44" Guid="70F6C3C5-8C58-54D6-BE79-ECCA22D8C9EE" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Ca3ddef04860cd37f51897d44" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Ra3ddef04860cd37f51897d44" On="uninstall" />
+            </Component>
+            <Directory Id="D14379991492353b38c8a3b00" Name="Assets">
+              <Component Id="C14379991492353b38c8a3b00" Guid="FCF2767E-7583-5E58-9B5E-54BE0C34F3E5" Win64="yes">
+                <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C14379991492353b38c8a3b00" Type="integer" Value="1" KeyPath="yes" />
+                <RemoveFolder Id="R14379991492353b38c8a3b00" On="uninstall" />
+                <File Id="F1f9dfe270dc84b9617af231c" Name="map.html" Source="installed\Microsoft.UI.Xaml\Assets\map.html" KeyPath="no" Checksum="yes" />
+                <File Id="F391ac5c019e7f45524ae7221" Name="NoiseAsset_256x256_PNG.png" Source="installed\Microsoft.UI.Xaml\Assets\NoiseAsset_256x256_PNG.png" KeyPath="no" Checksum="yes" />
+              </Component>
+            </Directory>
+          </Directory>
+          <Directory Id="D819964fa7b4bbe702c54a874" Name="mk-MK">
+            <Component Id="C819964fa7b4bbe702c54a874" Guid="6C1615BB-FD63-58F4-953B-CD96203567A2" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C819964fa7b4bbe702c54a874" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R819964fa7b4bbe702c54a874" On="uninstall" />
+              <File Id="F5398af38650e4c17f010e098" Name="Microsoft.ui.xaml.dll.mui" Source="installed\mk-MK\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F61ae5c267f49a10005551460" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\mk-MK\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D312838fc0a7eac4f7a88c385" Name="ml-IN">
+            <Component Id="C312838fc0a7eac4f7a88c385" Guid="7E90C838-B857-519D-AACC-C3431BF8EB43" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C312838fc0a7eac4f7a88c385" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R312838fc0a7eac4f7a88c385" On="uninstall" />
+              <File Id="F256ea97fdfd7d7901fbd025d" Name="Microsoft.ui.xaml.dll.mui" Source="installed\ml-IN\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fad37b8376f63501b9576a57e" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\ml-IN\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D5cc18db011c8bda06de96da0" Name="mr-IN">
+            <Component Id="C5cc18db011c8bda06de96da0" Guid="5F839D03-04AF-5D5C-9951-7E4B2AD9B849" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C5cc18db011c8bda06de96da0" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R5cc18db011c8bda06de96da0" On="uninstall" />
+              <File Id="F9e51cbc03f64b575deafd2e5" Name="Microsoft.ui.xaml.dll.mui" Source="installed\mr-IN\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F752d8f20be6fc8782b730963" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\mr-IN\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Dfbfd7afa9a62d260b68b7c1e" Name="ms-MY">
+            <Component Id="Cfbfd7afa9a62d260b68b7c1e" Guid="CB7B44D5-A839-5E06-A919-F57A4401AD59" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Cfbfd7afa9a62d260b68b7c1e" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rfbfd7afa9a62d260b68b7c1e" On="uninstall" />
+              <File Id="Fea8455305bb7a43078a3b5fa" Name="Microsoft.ui.xaml.dll.mui" Source="installed\ms-MY\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fe0b29e5a1f496962bae34161" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\ms-MY\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Deffd196d9776c08eea169f19" Name="mt-MT">
+            <Component Id="Ceffd196d9776c08eea169f19" Guid="459A1710-F192-5BCC-9C30-9054DD09B8B4" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Ceffd196d9776c08eea169f19" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Reffd196d9776c08eea169f19" On="uninstall" />
+              <File Id="F6c39acbf146e645986369217" Name="Microsoft.ui.xaml.dll.mui" Source="installed\mt-MT\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fc70e00029b37d423ecff01f5" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\mt-MT\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D61f518ea68368df8ccd2dad5" Name="nb-NO">
+            <Component Id="C61f518ea68368df8ccd2dad5" Guid="C760BD1E-45CB-54ED-8BA1-32555283AC36" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C61f518ea68368df8ccd2dad5" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R61f518ea68368df8ccd2dad5" On="uninstall" />
+              <File Id="F323501816d89eced825e8f36" Name="Microsoft.ui.xaml.dll.mui" Source="installed\nb-NO\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F003a1d23394b651b700ec5e6" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\nb-NO\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Dc7a453b82bfe8e15357d9bb2" Name="ne-NP">
+            <Component Id="Cc7a453b82bfe8e15357d9bb2" Guid="A02904E3-50E6-5E2F-80BE-6A31F00854AE" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Cc7a453b82bfe8e15357d9bb2" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rc7a453b82bfe8e15357d9bb2" On="uninstall" />
+              <File Id="F281576d1dceababe39aee41c" Name="Microsoft.ui.xaml.dll.mui" Source="installed\ne-NP\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F10c6158673e436c20a6ed006" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\ne-NP\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Dd7748e1ca948b69a757d0016" Name="nl-NL">
+            <Component Id="Cd7748e1ca948b69a757d0016" Guid="6C4F80D0-BCDA-542E-ADE2-5859DE271930" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Cd7748e1ca948b69a757d0016" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rd7748e1ca948b69a757d0016" On="uninstall" />
+              <File Id="Fe88bbbdaefed14c77b845dd3" Name="Microsoft.ui.xaml.dll.mui" Source="installed\nl-NL\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Ff8a1b563e7655592aa5dfb40" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\nl-NL\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D2ca220892ab7ff88a50ba237" Name="nn-NO">
+            <Component Id="C2ca220892ab7ff88a50ba237" Guid="18C6C265-725F-5B2D-9DC9-FE0FE1242440" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C2ca220892ab7ff88a50ba237" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R2ca220892ab7ff88a50ba237" On="uninstall" />
+              <File Id="F05bdd095df281e2da5ef7261" Name="Microsoft.ui.xaml.dll.mui" Source="installed\nn-NO\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Ff9a928ca151deadaa72a553b" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\nn-NO\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D846ea305440ea46101d02a93" Name="NpuDetect">
+            <Component Id="C846ea305440ea46101d02a93" Guid="DE4DDAE0-47F3-5AE4-A80C-7B34F1E38A5B" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C846ea305440ea46101d02a93" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R846ea305440ea46101d02a93" On="uninstall" />
+              <File Id="Fc6100b1316a3bd68205c5e40" Name="NPUDetect.dll" Source="installed\NpuDetect\NPUDetect.dll" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Da13e89f6d94b077c7169f276" Name="or-IN">
+            <Component Id="Ca13e89f6d94b077c7169f276" Guid="EFAD965B-9643-5B38-ABCD-84BBFAC85A96" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Ca13e89f6d94b077c7169f276" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Ra13e89f6d94b077c7169f276" On="uninstall" />
+              <File Id="Fdf53898424b76eb7d6762044" Name="Microsoft.ui.xaml.dll.mui" Source="installed\or-IN\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fe7af107b34654425f504c9f5" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\or-IN\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D2c38453c50c02cd9f8287ab2" Name="pa-IN">
+            <Component Id="C2c38453c50c02cd9f8287ab2" Guid="4F4D6357-69AA-53E9-A977-1BAC020FF05D" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C2c38453c50c02cd9f8287ab2" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R2c38453c50c02cd9f8287ab2" On="uninstall" />
+              <File Id="F321cfdad9cd841a599e97728" Name="Microsoft.ui.xaml.dll.mui" Source="installed\pa-IN\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F700c4c6525b44e4fc728a7d4" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\pa-IN\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D4c19c07b09580d5779e94294" Name="pl-PL">
+            <Component Id="C4c19c07b09580d5779e94294" Guid="7ED950D0-BCB4-5976-90FF-D24051ED38B4" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C4c19c07b09580d5779e94294" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R4c19c07b09580d5779e94294" On="uninstall" />
+              <File Id="Fb8d63559e3a97ff8ec3c91e1" Name="Microsoft.ui.xaml.dll.mui" Source="installed\pl-PL\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F0ee0dc4883094d589d58afe6" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\pl-PL\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D1b73c3c06b6e69a67886a77e" Name="pt-BR">
+            <Component Id="C1b73c3c06b6e69a67886a77e" Guid="4C141BDA-BEBF-51BF-BD52-074BAC082954" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C1b73c3c06b6e69a67886a77e" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R1b73c3c06b6e69a67886a77e" On="uninstall" />
+              <File Id="F2df5abfdb7f535e60c7fb752" Name="Microsoft.ui.xaml.dll.mui" Source="installed\pt-BR\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F057c4746f2e07508aa7eeda3" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\pt-BR\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D440bf3427e68e17ebf52dc71" Name="pt-PT">
+            <Component Id="C440bf3427e68e17ebf52dc71" Guid="3BD0C3C2-5EBD-596F-B16D-12BFC331C7E7" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C440bf3427e68e17ebf52dc71" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R440bf3427e68e17ebf52dc71" On="uninstall" />
+              <File Id="F095f73ccd3c8d95eb1ae80af" Name="Microsoft.ui.xaml.dll.mui" Source="installed\pt-PT\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fb8d588def49d48458a67bf08" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\pt-PT\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D6b9e3fd6dde762ce7c04d187" Name="quz-PE">
+            <Component Id="C6b9e3fd6dde762ce7c04d187" Guid="6394BA3A-7475-5057-854E-B7B8DC1DFD6B" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C6b9e3fd6dde762ce7c04d187" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R6b9e3fd6dde762ce7c04d187" On="uninstall" />
+              <File Id="Ff62664782ec523c9d3bb5e75" Name="Microsoft.ui.xaml.dll.mui" Source="installed\quz-PE\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F5d23028f858c4451f0749135" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\quz-PE\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D46a380b67311ba2c11cc68aa" Name="ro-RO">
+            <Component Id="C46a380b67311ba2c11cc68aa" Guid="7D4304FF-1833-553F-9A21-07667FF9FDC2" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C46a380b67311ba2c11cc68aa" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R46a380b67311ba2c11cc68aa" On="uninstall" />
+              <File Id="Faca02e0ea3ae3c201e3492df" Name="Microsoft.ui.xaml.dll.mui" Source="installed\ro-RO\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F857b6a2e6c880cdf2823cbb5" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\ro-RO\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D1fdeee272834634bfb79c6ab" Name="ru-RU">
+            <Component Id="C1fdeee272834634bfb79c6ab" Guid="D9762F42-62CF-5335-BEB5-7A87AD855146" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C1fdeee272834634bfb79c6ab" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R1fdeee272834634bfb79c6ab" On="uninstall" />
+              <File Id="Fa8571e34780f0e012b2a3d32" Name="Microsoft.ui.xaml.dll.mui" Source="installed\ru-RU\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F0fbd5befab539d3b04e2ad89" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\ru-RU\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D050b990899d0c3ed35939bf4" Name="sk-SK">
+            <Component Id="C050b990899d0c3ed35939bf4" Guid="DD40C32F-C654-55DC-9ECE-9DE6E944E1B5" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C050b990899d0c3ed35939bf4" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R050b990899d0c3ed35939bf4" On="uninstall" />
+              <File Id="F9867225cf76d967be5be1a66" Name="Microsoft.ui.xaml.dll.mui" Source="installed\sk-SK\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fb7c64430b7c0d7c04e4473d6" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\sk-SK\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D742b90bc0da9f594bc9ebf0b" Name="sl-SI">
+            <Component Id="C742b90bc0da9f594bc9ebf0b" Guid="025921DF-9FA4-529A-857D-89605D815DD1" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C742b90bc0da9f594bc9ebf0b" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R742b90bc0da9f594bc9ebf0b" On="uninstall" />
+              <File Id="Fc79ea65116bf7e039ddebf79" Name="Microsoft.ui.xaml.dll.mui" Source="installed\sl-SI\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F68949db79b60615770f91a22" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\sl-SI\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D94dc19f9318187ad5e8f5ec9" Name="sq-AL">
+            <Component Id="C94dc19f9318187ad5e8f5ec9" Guid="F4490BBE-E817-567B-B706-E848A81915AE" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C94dc19f9318187ad5e8f5ec9" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R94dc19f9318187ad5e8f5ec9" On="uninstall" />
+              <File Id="Fa18a21f380bab6f1b0f0fdd5" Name="Microsoft.ui.xaml.dll.mui" Source="installed\sq-AL\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F65384c7556fbc4478e99e083" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\sq-AL\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D3438cc916746912396157d3c" Name="sr-Cyrl-BA">
+            <Component Id="C3438cc916746912396157d3c" Guid="291CE2A0-DA6B-5482-B79C-E72C024FCCC3" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C3438cc916746912396157d3c" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R3438cc916746912396157d3c" On="uninstall" />
+              <File Id="F2998ac0f7d61f680a7d1c73e" Name="Microsoft.ui.xaml.dll.mui" Source="installed\sr-Cyrl-BA\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fe0e3ffb042fd9bb7786cc53c" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\sr-Cyrl-BA\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Dc9d4d6fc69ba7108f60232f9" Name="sr-Cyrl-RS">
+            <Component Id="Cc9d4d6fc69ba7108f60232f9" Guid="BEB85A55-3129-5B05-9EAA-B1BA683021C2" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Cc9d4d6fc69ba7108f60232f9" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rc9d4d6fc69ba7108f60232f9" On="uninstall" />
+              <File Id="F5e81201f4050a362515494b1" Name="Microsoft.ui.xaml.dll.mui" Source="installed\sr-Cyrl-RS\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fdfc1c7ae43938eb8e8a99f9e" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\sr-Cyrl-RS\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Dcc90b491a52ee0de54a3efea" Name="sr-Latn-RS">
+            <Component Id="Ccc90b491a52ee0de54a3efea" Guid="E08692A7-1A7B-58D8-A9D1-1187A038C90A" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Ccc90b491a52ee0de54a3efea" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rcc90b491a52ee0de54a3efea" On="uninstall" />
+              <File Id="Fd510cee343111cd73a9327a3" Name="Microsoft.ui.xaml.dll.mui" Source="installed\sr-Latn-RS\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Febc00be6bdb7b04fa1571c1c" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\sr-Latn-RS\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Df18f00f55dbcf5d7213a957f" Name="sv-SE">
+            <Component Id="Cf18f00f55dbcf5d7213a957f" Guid="C3A19898-20E5-5669-8CAE-1C476A2E6F6D" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Cf18f00f55dbcf5d7213a957f" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rf18f00f55dbcf5d7213a957f" On="uninstall" />
+              <File Id="Fbcb3a714c4b1ef49f44e817f" Name="Microsoft.ui.xaml.dll.mui" Source="installed\sv-SE\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fa8e33ded178ede33c4d300ce" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\sv-SE\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D181d24a2f897936cf9524f05" Name="ta-IN">
+            <Component Id="C181d24a2f897936cf9524f05" Guid="858260CD-441C-56AF-9729-750306B023C2" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C181d24a2f897936cf9524f05" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R181d24a2f897936cf9524f05" On="uninstall" />
+              <File Id="Fcee7308d6ef2a74f3676b6e2" Name="Microsoft.ui.xaml.dll.mui" Source="installed\ta-IN\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F9cc3959e70fbb0e9a124093c" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\ta-IN\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D736bd9c344ff7ea1e57d6f8f" Name="te-IN">
+            <Component Id="C736bd9c344ff7ea1e57d6f8f" Guid="393936AF-BCCE-5499-9668-EE216541847A" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C736bd9c344ff7ea1e57d6f8f" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R736bd9c344ff7ea1e57d6f8f" On="uninstall" />
+              <File Id="F9e1e59a28a9cd858cdb507b7" Name="Microsoft.ui.xaml.dll.mui" Source="installed\te-IN\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F9633e091315d14196a3459eb" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\te-IN\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Dbc4ae520303cf8416a378bab" Name="th-TH">
+            <Component Id="Cbc4ae520303cf8416a378bab" Guid="4A63E633-CC79-575A-8A26-4E58F0CE70CE" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Cbc4ae520303cf8416a378bab" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rbc4ae520303cf8416a378bab" On="uninstall" />
+              <File Id="F9d7c3a7cc2b1672631d901d4" Name="Microsoft.ui.xaml.dll.mui" Source="installed\th-TH\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fcd87a52258c69cc1f01cafb1" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\th-TH\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D34c5daf16241c6aaddc30af2" Name="tr-TR">
+            <Component Id="C34c5daf16241c6aaddc30af2" Guid="44C294F2-41C4-5151-B641-B2201760200C" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C34c5daf16241c6aaddc30af2" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R34c5daf16241c6aaddc30af2" On="uninstall" />
+              <File Id="Fedbea50d173895b11fe38034" Name="Microsoft.ui.xaml.dll.mui" Source="installed\tr-TR\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F5d00ab6cc49e7c7e88dba2f2" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\tr-TR\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Dd588dc85062e205a6cf0b525" Name="tt-RU">
+            <Component Id="Cd588dc85062e205a6cf0b525" Guid="C9247C8E-7F5B-5483-81F3-ED2871038F03" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Cd588dc85062e205a6cf0b525" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rd588dc85062e205a6cf0b525" On="uninstall" />
+              <File Id="Fa8486d41c8025eb00aa50918" Name="Microsoft.ui.xaml.dll.mui" Source="installed\tt-RU\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fcadd4596aa334dba539d1d31" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\tt-RU\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D96ba62179e5feb3a59e71523" Name="ug-CN">
+            <Component Id="C96ba62179e5feb3a59e71523" Guid="C07ACF8D-159D-517B-BF8B-AEA5705D71DE" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C96ba62179e5feb3a59e71523" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R96ba62179e5feb3a59e71523" On="uninstall" />
+              <File Id="F3bb7f795433a6f85072064fc" Name="Microsoft.ui.xaml.dll.mui" Source="installed\ug-CN\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F74ac977ef38584a8ebce9f59" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\ug-CN\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Dccb6a494ca131088e1a2a57d" Name="uk-UA">
+            <Component Id="Cccb6a494ca131088e1a2a57d" Guid="D133A48F-6092-5A9C-80E5-2E6AEA375185" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Cccb6a494ca131088e1a2a57d" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rccb6a494ca131088e1a2a57d" On="uninstall" />
+              <File Id="F64f2a31e6a5ff028da72a01f" Name="Microsoft.ui.xaml.dll.mui" Source="installed\uk-UA\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F9c28f5c07b6c900d6fc6f6d2" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\uk-UA\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="De3cd92ab0b44da7cfea8a8d7" Name="ur-PK">
+            <Component Id="Ce3cd92ab0b44da7cfea8a8d7" Guid="B3B69755-0D81-54B6-A217-0B6E084CA50B" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Ce3cd92ab0b44da7cfea8a8d7" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Re3cd92ab0b44da7cfea8a8d7" On="uninstall" />
+              <File Id="Fd4f6048231f949f89854a3cc" Name="Microsoft.ui.xaml.dll.mui" Source="installed\ur-PK\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fd63110b7775551dbbc40d927" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\ur-PK\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Dbe3eb49e6c1b36075bb3a9d6" Name="uz-Latn-UZ">
+            <Component Id="Cbe3eb49e6c1b36075bb3a9d6" Guid="E97E6CDD-B823-59FB-A847-7B8CD157664C" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Cbe3eb49e6c1b36075bb3a9d6" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Rbe3eb49e6c1b36075bb3a9d6" On="uninstall" />
+              <File Id="Ff1e31ecbb4ee6b7ab4381d51" Name="Microsoft.ui.xaml.dll.mui" Source="installed\uz-Latn-UZ\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F267b141e803fda7567275ba9" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\uz-Latn-UZ\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D70b48a70bd36dd2da26e6a59" Name="vi-VN">
+            <Component Id="C70b48a70bd36dd2da26e6a59" Guid="9CC98A45-8838-5F52-A523-5799C8252579" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C70b48a70bd36dd2da26e6a59" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R70b48a70bd36dd2da26e6a59" On="uninstall" />
+              <File Id="F205dbe5544bce35a72fdc86e" Name="Microsoft.ui.xaml.dll.mui" Source="installed\vi-VN\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fffff15e2c120a46ef826ec22" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\vi-VN\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D74883614c4c79e12bebc45ef" Name="Views">
+            <Component Id="C74883614c4c79e12bebc45ef" Guid="0A7D78BF-25D3-5A22-9882-C74E1CDC7FA6" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C74883614c4c79e12bebc45ef" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R74883614c4c79e12bebc45ef" On="uninstall" />
+              <File Id="F0f12accad061d07a2e94ae1f" Name="CategoryPage.xbf" Source="installed\Views\CategoryPage.xbf" KeyPath="no" Checksum="yes" />
+              <File Id="F2a03740d704800586d848286" Name="DynamicPage.xbf" Source="installed\Views\DynamicPage.xbf" KeyPath="no" Checksum="yes" />
+              <File Id="F78dc1268c354cadb4fe3a193" Name="HomePage.xbf" Source="installed\Views\HomePage.xbf" KeyPath="no" Checksum="yes" />
+              <File Id="Fad8020491d0307426f7538b0" Name="LivePage.xbf" Source="installed\Views\LivePage.xbf" KeyPath="no" Checksum="yes" />
+              <File Id="Fdf9a3f692971f5b6b1dabdbe" Name="MinePage.xbf" Source="installed\Views\MinePage.xbf" KeyPath="no" Checksum="yes" />
+              <File Id="F04929ec877463ed54a152dfc" Name="PlayerPage.xbf" Source="installed\Views\PlayerPage.xbf" KeyPath="no" Checksum="yes" />
+              <File Id="F8360d84a2490c6bb58bef0ca" Name="SearchPage.xbf" Source="installed\Views\SearchPage.xbf" KeyPath="no" Checksum="yes" />
+              <File Id="Ffdbb6a5a151931a29ef0e6f4" Name="SettingsPage.xbf" Source="installed\Views\SettingsPage.xbf" KeyPath="no" Checksum="yes" />
+              <File Id="F1236529101438313a2170d28" Name="UpSpacePage.xbf" Source="installed\Views\UpSpacePage.xbf" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="Da482105e5860f3ad7e8f19a4" Name="zh-CN">
+            <Component Id="Ca482105e5860f3ad7e8f19a4" Guid="6D8B1980-84B5-54C9-8618-B8A9DB4C7463" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Ca482105e5860f3ad7e8f19a4" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="Ra482105e5860f3ad7e8f19a4" On="uninstall" />
+              <File Id="F609c546c67d39a89f75ec53c" Name="Microsoft.ui.xaml.dll.mui" Source="installed\zh-CN\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="F1cf77c3bab69f19e94d2063c" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\zh-CN\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+          <Directory Id="D5ed77140c1a379ed193b1f2a" Name="zh-TW">
+            <Component Id="C5ed77140c1a379ed193b1f2a" Guid="9CAD3689-1E30-5A12-A736-F98A8133E161" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="C5ed77140c1a379ed193b1f2a" Type="integer" Value="1" KeyPath="yes" />
+              <RemoveFolder Id="R5ed77140c1a379ed193b1f2a" On="uninstall" />
+              <File Id="F4f7570d24e7ea6015ce430b0" Name="Microsoft.ui.xaml.dll.mui" Source="installed\zh-TW\Microsoft.ui.xaml.dll.mui" KeyPath="no" Checksum="yes" />
+              <File Id="Fb0837cce41451b5413395833" Name="Microsoft.UI.Xaml.Phone.dll.mui" Source="installed\zh-TW\Microsoft.UI.Xaml.Phone.dll.mui" KeyPath="no" Checksum="yes" />
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Component Id="StartMenuEntry" Guid="F340F8E0-40D7-43B5-BDF3-54D73E5D8BFB" Win64="yes">
+          <Shortcut Id="MenuLink" Name="BiliVision HDR Analyzer" Target="[INSTALLFOLDER]BiliVision.HDRAnalyzer.exe" WorkingDirectory="INSTALLFOLDER" Icon="BiliVision.ico" Description="BiliVision HDR Analyzer" />
+          <RegistryValue Root="HKCU" Key="Software\BiliVision\HDRAnalyzer\Setup" Name="Menu" Type="integer" Value="1" KeyPath="yes" />
+        </Component>
+      </Directory>
+    </Directory>
+    <Feature Id="Main" Title="BiliVision HDR Analyzer" Level="1" Display="hidden" Absent="disallow">
+      <ComponentRef Id="StartMenuEntry" />
+      <ComponentRef Id="Ccdb4ee2aea69cc6a83331bbe" />
+      <ComponentRef Id="Cc643d684981ab27369bd01c0" />
+      <ComponentRef Id="C2eb709303c92055144d71a8d" />
+      <ComponentRef Id="C9cfa4ab5d244e64d40a64623" />
+      <ComponentRef Id="Cc097845a82bb788497ec0915" />
+      <ComponentRef Id="C8bf729ffe074caee622c0292" />
+      <ComponentRef Id="C60fa8557a7b24068ee496b7f" />
+      <ComponentRef Id="Cc168784ab1f58ca09b787b96" />
+      <ComponentRef Id="C3173ef3f7139bbd824196ecc" />
+      <ComponentRef Id="Ca6d999c00d845c39b3d7cd03" />
+      <ComponentRef Id="C59cbcf5e65a2e38402850ce5" />
+      <ComponentRef Id="Cf2fdd007200ca46ab5ce731d" />
+      <ComponentRef Id="C1e2135d1b50f14d3d3d6cbe2" />
+      <ComponentRef Id="Cf4e9c5acef577875e0ae7c36" />
+      <ComponentRef Id="C4309c7554c9b0c825d302be8" />
+      <ComponentRef Id="C3be7c4e7ac1a433b2c332459" />
+      <ComponentRef Id="C0ae28be0bd0070b888cc86b2" />
+      <ComponentRef Id="C651b0b8f563634ca49987232" />
+      <ComponentRef Id="Cec74ce74aebf1b9bb184efb6" />
+      <ComponentRef Id="Cdcffad54438c35371beafd78" />
+      <ComponentRef Id="Ce5c531f7ce4f01f51d6924c8" />
+      <ComponentRef Id="C1aa85d888525715058048aa0" />
+      <ComponentRef Id="C60c0403d79f7c93e896f3c01" />
+      <ComponentRef Id="Ce78dedd65ba239085694e67d" />
+      <ComponentRef Id="C6e82854bd4570f6789803aab" />
+      <ComponentRef Id="C50eec5035ce15b9c95c24d89" />
+      <ComponentRef Id="C5538933e247ba1c1505b39cc" />
+      <ComponentRef Id="C50276d027f3d77c95fcc6918" />
+      <ComponentRef Id="C6c76bcf6cb5ff62a512c59c2" />
+      <ComponentRef Id="Cc2884565a07f6e130975159f" />
+      <ComponentRef Id="C038b0acc8f98301c1cfd280b" />
+      <ComponentRef Id="C9e4f6d2e6a5a02a04ecb30bb" />
+      <ComponentRef Id="Caaa4b917a313795563a02a02" />
+      <ComponentRef Id="C8ee91ecf517fe1640535374e" />
+      <ComponentRef Id="C3b4888e18d4ca76bd0983daa" />
+      <ComponentRef Id="C17132244fff106ead22b1f82" />
+      <ComponentRef Id="Ce2afa40e8d4764f134afddcd" />
+      <ComponentRef Id="Ce6ba950f0ea90376afd9b92b" />
+      <ComponentRef Id="Cb61a3bd387970c8d81a6820c" />
+      <ComponentRef Id="C59394ee7b822c771b8dcbe3b" />
+      <ComponentRef Id="C88f1b1071f983a139124fdff" />
+      <ComponentRef Id="Cec23c29da0193218884c9f3d" />
+      <ComponentRef Id="C54ae1d422a18d14897cc3e76" />
+      <ComponentRef Id="C6832b6aeb74a43ee6f20161b" />
+      <ComponentRef Id="Cd3a6ddb07bffb39d230f21c7" />
+      <ComponentRef Id="Ca1a17bdc29c066d65f395f89" />
+      <ComponentRef Id="C5fe7355be52ac722e06ad749" />
+      <ComponentRef Id="Cd10dd5d22e0708c6f2faaefa" />
+      <ComponentRef Id="Cf5e93f7c5030ea1316df20ef" />
+      <ComponentRef Id="C46610887a7913b54a6b70e7d" />
+      <ComponentRef Id="Cd3c4dc4443eef16d6f43b7b4" />
+      <ComponentRef Id="C2bd934a770b6d1eca150beaf" />
+      <ComponentRef Id="C5faa65dab6ac2addd6f679b8" />
+      <ComponentRef Id="C7148cbebf6c46dab1f8ea112" />
+      <ComponentRef Id="Ca3ddef04860cd37f51897d44" />
+      <ComponentRef Id="C14379991492353b38c8a3b00" />
+      <ComponentRef Id="C819964fa7b4bbe702c54a874" />
+      <ComponentRef Id="C312838fc0a7eac4f7a88c385" />
+      <ComponentRef Id="C5cc18db011c8bda06de96da0" />
+      <ComponentRef Id="Cfbfd7afa9a62d260b68b7c1e" />
+      <ComponentRef Id="Ceffd196d9776c08eea169f19" />
+      <ComponentRef Id="C61f518ea68368df8ccd2dad5" />
+      <ComponentRef Id="Cc7a453b82bfe8e15357d9bb2" />
+      <ComponentRef Id="Cd7748e1ca948b69a757d0016" />
+      <ComponentRef Id="C2ca220892ab7ff88a50ba237" />
+      <ComponentRef Id="C846ea305440ea46101d02a93" />
+      <ComponentRef Id="Ca13e89f6d94b077c7169f276" />
+      <ComponentRef Id="C2c38453c50c02cd9f8287ab2" />
+      <ComponentRef Id="C4c19c07b09580d5779e94294" />
+      <ComponentRef Id="C1b73c3c06b6e69a67886a77e" />
+      <ComponentRef Id="C440bf3427e68e17ebf52dc71" />
+      <ComponentRef Id="C6b9e3fd6dde762ce7c04d187" />
+      <ComponentRef Id="C46a380b67311ba2c11cc68aa" />
+      <ComponentRef Id="C1fdeee272834634bfb79c6ab" />
+      <ComponentRef Id="C050b990899d0c3ed35939bf4" />
+      <ComponentRef Id="C742b90bc0da9f594bc9ebf0b" />
+      <ComponentRef Id="C94dc19f9318187ad5e8f5ec9" />
+      <ComponentRef Id="C3438cc916746912396157d3c" />
+      <ComponentRef Id="Cc9d4d6fc69ba7108f60232f9" />
+      <ComponentRef Id="Ccc90b491a52ee0de54a3efea" />
+      <ComponentRef Id="Cf18f00f55dbcf5d7213a957f" />
+      <ComponentRef Id="C181d24a2f897936cf9524f05" />
+      <ComponentRef Id="C736bd9c344ff7ea1e57d6f8f" />
+      <ComponentRef Id="Cbc4ae520303cf8416a378bab" />
+      <ComponentRef Id="C34c5daf16241c6aaddc30af2" />
+      <ComponentRef Id="Cd588dc85062e205a6cf0b525" />
+      <ComponentRef Id="C96ba62179e5feb3a59e71523" />
+      <ComponentRef Id="Cccb6a494ca131088e1a2a57d" />
+      <ComponentRef Id="Ce3cd92ab0b44da7cfea8a8d7" />
+      <ComponentRef Id="Cbe3eb49e6c1b36075bb3a9d6" />
+      <ComponentRef Id="C70b48a70bd36dd2da26e6a59" />
+      <ComponentRef Id="C74883614c4c79e12bebc45ef" />
+      <ComponentRef Id="Ca482105e5860f3ad7e8f19a4" />
+      <ComponentRef Id="C5ed77140c1a379ed193b1f2a" />
+    </Feature>
+  </Product>
+</Wix>

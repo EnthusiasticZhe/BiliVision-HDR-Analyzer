@@ -1,0 +1,95 @@
+<ResourceDictionary
+    x:Class="BiliVision.Controls.CardTemplates"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:BiliVision.Models"
+    xmlns:controls="using:BiliVision.Controls">
+
+    <DataTemplate x:Key="VideoCardDataTemplate" x:DataType="models:VideoCardDisplay">
+        <Grid Margin="0,0,0,8" Background="Transparent">
+            <Grid.ContextFlyout>
+                <MenuFlyout>
+                    <MenuFlyoutItem Text="播放视频" Click="ContextPlay_Click">
+                        <MenuFlyoutItem.Icon>
+                            <FontIcon Glyph="&#xE768;" />
+                        </MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+                    <MenuFlyoutItem Text="进入 UP 主主页" Click="ContextUpSpace_Click" IsEnabled="{x:Bind HasAuthorSpace}">
+                        <MenuFlyoutItem.Icon>
+                            <FontIcon Glyph="&#xE77B;" />
+                        </MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+                </MenuFlyout>
+            </Grid.ContextFlyout>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                <Grid>
+                    <Image Source="{x:Bind CoverImage}" x:Phase="1" Stretch="UniformToFill" />
+                    <Border Background="#99000000"
+                            CornerRadius="4"
+                            Padding="6,2"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Bottom"
+                            Margin="6">
+                        <TextBlock Text="{x:Bind DurationText}" Foreground="White" FontSize="{x:Bind Scale.CardMetaFontSize, Mode=OneWay}" />
+                    </Border>
+                    <Border Background="#CCFB7299"
+                            CornerRadius="4"
+                            Padding="6,2"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            Margin="6"
+                            Visibility="{x:Bind BadgeVisibility}">
+                        <TextBlock Text="{x:Bind BadgeText}" Foreground="White" FontSize="{x:Bind Scale.CardBadgeFontSize, Mode=OneWay}" FontWeight="SemiBold" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <StackPanel Grid.Row="1" Margin="2,8,2,0" Spacing="4">
+                <TextBlock Text="{x:Bind Title}"
+                           FontSize="{x:Bind Scale.CardTitleFontSize, Mode=OneWay}"
+                           FontWeight="SemiBold"
+                           MaxLines="2"
+                           Height="{x:Bind Scale.CardTitleHeight, Mode=OneWay}"
+                           TextTrimming="CharacterEllipsis"
+                           TextWrapping="Wrap" />
+                <Button Click="AuthorBtn_Click"
+                        IsTabStop="False"
+                        IsEnabled="{x:Bind HasAuthorSpace}"
+                        Padding="0,1,4,1"
+                        MinWidth="0"
+                        MinHeight="0"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        HorizontalAlignment="Left"
+                        HorizontalContentAlignment="Left"
+                        ToolTipService.ToolTip="进入 UP 主主页 (手柄按 X)">
+                    <TextBlock Text="{x:Bind AuthorName}"
+                               FontSize="{x:Bind Scale.CardAuthorFontSize, Mode=OneWay}"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               TextTrimming="CharacterEllipsis" />
+                </Button>
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="{x:Bind StatsText}"
+                               FontSize="{x:Bind Scale.CardMetaFontSize, Mode=OneWay}"
+                               Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                               TextTrimming="CharacterEllipsis" />
+                    <TextBlock Grid.Column="1"
+                               Text="{x:Bind PubDateText}"
+                               Visibility="{x:Bind PubDateVisibility}"
+                               FontSize="{x:Bind Scale.CardMetaFontSize, Mode=OneWay}"
+                               Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                </Grid>
+            </StackPanel>
+        </Grid>
+    </DataTemplate>
+</ResourceDictionary>

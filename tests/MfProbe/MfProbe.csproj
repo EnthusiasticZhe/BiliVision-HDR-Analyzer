@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0-windows10.0.22621.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/BiliVision/Player/MfAttributes.cs" Link="MfAttributes.cs"/>
+    <Compile Include="../../src/BiliVision/Player/MfSampleSource.cs" Link="MfSampleSource.cs"/>
+    <ProjectReference Include="../../src/BiliVision.Core/BiliVision.Core.csproj"/>
+  </ItemGroup>
+</Project>

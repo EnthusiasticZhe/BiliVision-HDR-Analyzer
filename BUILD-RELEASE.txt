@@ -1,0 +1,12 @@
+﻿BiliVision HDR Analyzer 1.0.0
+安装版源码在项目根目录，绿色版差异文件在 PortableOverlay 中。构建时使用不同的源码副本，将 PortableOverlay 下的 src 覆盖到绿色版副本。建议选择较短的本地构建路径，避免 Windows App SDK 提取失败。
+编译步骤见 README.md。两个版本都使用 .NET 9 x64、MSVC x64、Windows 11 SDK 和同一套第三方库。两个版本各自执行 dotnet publish。
+发布清单步骤
+- 安装版发布文件放在 Packaging\installed，排除 *.pdb 和机器上的个人数据。放入 Packaging\Licenses 和 Packaging\Installed-README.txt，后者命名为 README.txt。
+- 在 Packaging 目录使用 Python 3 和 WiX Toolset 3.14.1，先运行 python make-msi.py，再执行下面的命令。normalize.ps1 仅用于本次依赖版本的 WinUI 语言字段。
+candle.exe -nologo -out setup.wixobj setup.wxs
+light.exe -nologo -ext WixUIExtension -cultures:zh-cn -sval -out Setup.msi setup.wixobj
+.\normalize.ps1
+smoke.exe -nologo Setup.msi
+- 绿色版使用 Portable-README.txt 作为 README.txt，另带 Licenses 文件夹，排除 *.pdb 和 Data。压缩整个发布目录。
+- 将来发布升级包时更改产品 GUID 和产品版本，保留 UpgradeCode。包内不含开发机签名证书或用户凭据。
